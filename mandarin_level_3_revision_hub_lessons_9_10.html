@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mandarin Level 3 Revision Hub — Lessons 9 &amp; 10 (New Practical Chinese Reader 1)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #fbf8f1;
+      color: #1e293b;
+    }
+    .pinyin-display {
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Deep Indigo/Violet Header Banner -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-indigo-950 via-indigo-900 to-violet-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-300 text-indigo-950">
+              NPCR 1 &bull; Level 3
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1.5 text-white">
+            Mandarin Level 3 Revision Hub
+          </h1>
+          <p class="text-xs sm:text-sm text-indigo-200">
+            New Practical Chinese Reader 1 &bull; Lessons 9 &amp; 10
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Navigation Tabs -->
+      <nav class="mt-4 flex gap-2 overflow-x-auto pb-1" aria-label="Revision Sections">
+        <button
+          onclick="switchTab('flashcards')"
+          id="tab-flashcards"
+          class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-amber-300 text-indigo-950 shadow-xs"
+        >
+          <span>1. Flashcards (Vocab)</span>
+          <span id="vocabCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-indigo-950/15 text-indigo-950">81</span>
+        </button>
+
+        <button
+          onclick="switchTab('similar')"
+          id="tab-similar"
+          class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-white/10 text-white hover:bg-white/20"
+        >
+          <span>2. Similar Words</span>
+          <span id="similarCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-white/15 text-indigo-100">29</span>
+        </button>
+
+        <button
+          onclick="switchTab('grammar')"
+          id="tab-grammar"
+          class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-white/10 text-white hover:bg-white/20"
+        >
+          <span>3. Grammar</span>
+          <span class="px-2 py-0.5 text-xs rounded-full bg-white/15 text-indigo-100">10</span>
+        </button>
+
+        <button
+          onclick="switchTab('questions')"
+          id="tab-questions"
+          class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-white/10 text-white hover:bg-white/20"
+        >
+          <span>4. Question Words</span>
+          <span class="px-2 py-0.5 text-xs rounded-full bg-white/15 text-indigo-100">10</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-4 right-4 z-50 hidden bg-indigo-950 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg">
+    <span id="toastText">Notification</span>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: FLASHCARDS (VOCAB)                                             -->
+    <!-- ===================================================================== -->
+    <section id="section-flashcards" class="space-y-6">
+      <!-- Filter & Mode Controls -->
+      <div class="bg-[#fffdf8] rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <!-- Lesson Filter Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setVocabFilter('all')" id="filter-all" class="vocab-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white transition cursor-pointer">
+              All Words
+            </button>
+            <button onclick="setVocabFilter('L9')" id="filter-L9" class="vocab-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100/80 text-slate-800 hover:bg-indigo-100 transition cursor-pointer">
+              Lesson 9
+            </button>
+            <button onclick="setVocabFilter('L10')" id="filter-L10" class="vocab-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100/80 text-slate-800 hover:bg-indigo-100 transition cursor-pointer">
+              Lesson 10
+            </button>
+            <button onclick="setVocabFilter('starred')" id="filter-starred" class="vocab-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100/80 text-slate-800 hover:bg-yellow-100 transition cursor-pointer">
+              Starred Only (<span id="starredCount">0</span>)
+            </button>
+          </div>
+
+          <!-- View Switcher: Card View vs List View -->
+          <div class="flex items-center gap-2 self-start lg:self-auto">
+            <div class="inline-flex rounded-xl bg-amber-100/80 p-1 border border-amber-200">
+              <button onclick="setVocabView('card')" id="view-card-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-950 shadow-2xs transition cursor-pointer">
+                Card View
+              </button>
+              <button onclick="setVocabView('list')" id="view-list-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indigo-950 transition cursor-pointer">
+                List View
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Known Progress -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-amber-200/60">
+          <div class="relative flex-1 max-w-md">
+            <input
+              type="text"
+              id="vocabSearchInput"
+              oninput="handleVocabSearch(this.value)"
+              placeholder="Search Pinyin (with or without tone marks) or British English..."
+              class="w-full px-3.5 py-2 rounded-xl border border-amber-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-white"
+            />
+          </div>
+
+          <div class="flex items-center gap-3 text-xs font-semibold text-slate-600">
+            <span>Marked Mastered: <strong id="masteredText" class="text-emerald-700">0 / 81</strong></span>
+            <button onclick="resetProgress()" class="text-slate-500 hover:text-rose-700 underline cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD VIEW CONTAINER -->
+      <div id="flashcardModeContainer" class="max-w-2xl mx-auto space-y-5">
+        <!-- Progress Counter -->
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 px-1">
+          <span id="cardCounter">Card 1 of 81</span>
+          <span id="cardLessonTag" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900">Lesson 9</span>
+        </div>
+        <div class="w-full bg-amber-200/70 h-2 rounded-full overflow-hidden">
+          <div id="cardProgressBar" class="bg-indigo-800 h-full transition-all duration-300" style="width: 5%"></div>
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer" onclick="flipCard()">
+          <div id="flashcardInner" class="relative w-full h-full transform-style-3d">
+            <!-- FRONT: BRITISH ENGLISH MEANING ONLY -->
+            <div class="absolute inset-0 backface-hidden bg-[#fffdf8] rounded-3xl border-2 border-amber-300 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="frontBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-900">
+                  Lesson 9
+                </span>
+                <div onclick="event.stopPropagation()">
+                  <button
+                    onclick="toggleStarCurrent()"
+                    id="cardStarBtn"
+                    class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition cursor-pointer"
+                    title="Star this word"
+                  >
+                    &#9734; Star
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-center my-auto px-3">
+                <div id="frontEnglish" class="text-2xl sm:text-4xl font-black text-slate-900 leading-snug">
+                  this year
+                </div>
+              </div>
+
+              <div class="text-center text-xs font-medium text-slate-400">
+                Click card to reveal Pinyin &amp; example
+              </div>
+            </div>
+
+            <!-- BACK: PINYIN, USAGE NOTE & EXAMPLE SENTENCE -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-50 via-[#fffdf8] to-amber-50 rounded-3xl border-2 border-indigo-400 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="backLessonBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-900 text-white">
+                  Lesson 9
+                </span>
+                <span id="backEnglishReminder" class="text-xs font-semibold text-slate-500 truncate max-w-[65%]">
+                  this year
+                </span>
+              </div>
+
+              <div class="text-center space-y-2 my-auto">
+                <div id="backPinyin" class="pinyin-display text-3xl sm:text-5xl font-black text-indigo-800">
+                  jīnnián
+                </div>
+                <div id="backNote" class="text-xs sm:text-sm text-slate-600 italic max-w-md mx-auto"></div>
+              </div>
+
+              <!-- Example Sentence Box -->
+              <div class="bg-white rounded-2xl p-3.5 border border-amber-200">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-900 mb-1">
+                  Example Sentence
+                </div>
+                <div id="backExPinyin" class="pinyin-display text-sm sm:text-base font-bold text-slate-900">
+                  Tā jīnnián èrshí suì.
+                </div>
+                <div id="backExEnglish" class="text-xs text-slate-600 mt-0.5">
+                  He is twenty years old this year.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Controls -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button
+            onclick="prevCard()"
+            class="py-3 px-4 rounded-xl bg-white hover:bg-amber-50 text-slate-800 font-bold text-sm border border-amber-200 shadow-2xs transition cursor-pointer"
+          >
+            &larr; Previous
+          </button>
+          <button
+            onclick="shuffleCards()"
+            class="py-3 px-4 rounded-xl bg-amber-200/80 hover:bg-amber-300/80 text-amber-950 font-bold text-sm border border-amber-300 transition cursor-pointer"
+          >
+            Shuffle
+          </button>
+          <button
+            onclick="toggleMasteredCurrent()"
+            id="masteredBtn"
+            class="py-3 px-4 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-sm border border-emerald-300 transition cursor-pointer"
+          >
+            Mark Mastered
+          </button>
+          <button
+            onclick="nextCard()"
+            class="py-3 px-4 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold text-sm shadow-2xs transition cursor-pointer"
+          >
+            Next &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- LIST VIEW CONTAINER -->
+      <div id="listModeContainer" class="hidden">
+        <div id="vocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: SIMILAR WORDS                                                  -->
+    <!-- ===================================================================== -->
+    <section id="section-similar" class="hidden space-y-6">
+      <div class="bg-[#fffdf8] rounded-2xl p-5 border border-amber-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+            Similar Words &amp; Tone Contrasts <span class="text-indigo-800">(29 Pairs &amp; Groups)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            High-confusion Pinyin pairs, tone shifts, and usage distinctions from Lessons 9 &amp; 10.
+          </p>
+        </div>
+        <div class="w-full sm:w-64">
+          <input
+            type="text"
+            oninput="filterSimilarWords(this.value)"
+            placeholder="Filter similar words..."
+            class="w-full px-3.5 py-2 rounded-xl border border-amber-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600"
+          />
+        </div>
+      </div>
+
+      <div id="similarWordsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: GRAMMAR (RULES 1-10)                                           -->
+    <!-- ===================================================================== -->
+    <section id="section-grammar" class="hidden space-y-6">
+      <div class="bg-[#fffdf8] rounded-2xl p-5 border border-amber-200/80 shadow-xs">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+          Grammar Structures <span class="text-indigo-800">(Rules 1&ndash;10)</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Core sentence patterns, visual sentence tables, word order rules, measure words, and price units.
+        </p>
+
+        <!-- Quick Jump Pills -->
+        <div id="grammarJumpPills" class="flex flex-wrap gap-2 mt-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="grammarCardsContainer" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: QUESTION WORDS                                                 -->
+    <!-- ===================================================================== -->
+    <section id="section-questions" class="hidden space-y-8">
+      <div class="bg-[#fffdf8] rounded-2xl p-5 border border-amber-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+            Question Words &amp; Sample Answers <span class="text-indigo-800">(10 Patterns)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Keep the exact same word order and replace the question word with your answer.
+          </p>
+        </div>
+        <button
+          onclick="toggleAllAnswers()"
+          id="revealAllBtn"
+          class="self-start sm:self-center px-4 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer"
+        >
+          Show All Answers
+        </button>
+      </div>
+
+      <div id="questionWordsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- INTERACTIVE PRACTICE SECTION: DECLARATIVE -> INTERROGATIVE -->
+      <div class="bg-[#fffdf8] rounded-2xl p-5 sm:p-6 border-2 border-indigo-200 shadow-xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200/80 pb-4">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-900">
+              Practice Exercise
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+              Change Declarative Statements into Questions
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Rewrite each statement as a question using <span class="font-bold text-rose-700">jǐ</span>, <span class="font-bold text-blue-700">duōshao</span>, <span class="font-bold text-emerald-700">duōshao qián</span>, <span class="font-bold text-amber-800">duō dà</span>, <span class="font-bold text-purple-700">zěnme</span>, <span class="font-bold text-cyan-800">nǎ</span>, or <span class="font-bold text-fuchsia-700">nǎr</span> (answer in Pinyin).
+            </p>
+          </div>
+          <button
+            onclick="toggleAllPracticeAnswers()"
+            id="revealAllPracticeBtn"
+            class="self-start sm:self-center px-4 py-2 rounded-xl bg-amber-200/80 hover:bg-amber-300 text-amber-950 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            Show All Practice Answers
+          </button>
+        </div>
+
+        <div id="practiceDrillsContainer" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#fffdf8] border-t border-amber-200 py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500 space-y-1">
+      <p class="font-semibold text-slate-700">Mandarin Level 3 Revision Hub &bull; New Practical Chinese Reader 1 (Lessons 9 &amp; 10)</p>
+      <p>Use Left/Right arrow keys to navigate flashcards and Spacebar to flip.</p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION DATA & LOGIC (100% PINYIN & BRITISH ENGLISH ONLY)           -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. VOCABULARY DATA (NPCR 1 Lessons 9 & 10 Main New Words + 9 Exceptions)
+    // =========================================================================
+    const vocabList = [
+      // --- LESSON 9 ---
+      { id: 1, lesson: 'L9', pinyin: 'jīnnián', english: 'this year', note: 'Time noun; placed before or after the subject.', exPinyin: 'Tā jīnnián èrshí suì.', exEnglish: 'He is twenty years old this year.' },
+      { id: 2, lesson: 'L9', pinyin: 'nián', english: 'year', note: 'Read digit-by-digit before nián (e.g., yī jiǔ bā èr nián).', exPinyin: 'Sòng Huá yī jiǔ bā èr nián chūshēng.', exEnglish: 'Song Hua was born in 1982.' },
+      { id: 3, lesson: 'L9', pinyin: 'suì', english: 'year (of age)', note: 'Follows a number directly without a measure word.', exPinyin: 'Wǒ mèimei jīnnián shíbā suì.', exEnglish: 'My younger sister is eighteen years old this year.' },
+      { id: 4, lesson: 'L9', pinyin: 'zěnmeyàng', english: 'how is... / how about...', note: 'Placed at the end of a question to ask about condition or opinion.', exPinyin: 'Lín Nà, nǐ zěnmeyàng? Máng bu máng?', exEnglish: 'Lin Na, how are you? Are you busy?' },
+      { id: 5, lesson: 'L9', pinyin: 'shǔ', english: 'to be born in the year of (animal zodiac)', note: 'Followed directly by the animal name; do not use shì before shǔ.', exPinyin: 'Tā shǔ gǒu.', exEnglish: 'He was born in the Year of the Dog.' },
+      { id: 6, lesson: 'L9', pinyin: 'gǒu', english: 'dog', note: 'One of the twelve Chinese zodiac animals.', exPinyin: 'Sòng Huá shǔ gǒu.', exEnglish: 'Song Hua is a Dog (zodiac sign).' },
+      { id: 7, lesson: 'L9', pinyin: 'nǎr', english: 'where', note: 'Question pronoun; takes a 3rd tone (nǎr).', exPinyin: 'Tā shì nǎr rén?', exEnglish: 'Where is he from?' },
+      { id: 8, lesson: 'L9', pinyin: 'xīngqī', english: 'week', note: 'Followed by numbers 1–6 for Monday–Saturday (xīngqīyī to xīngqīliù).', exPinyin: 'Míngtiān shì xīngqīsì.', exEnglish: 'Tomorrow is Thursday.' },
+      { id: 9, lesson: 'L9', pinyin: 'Xīngqīrì', english: 'Sunday (written)', note: 'Written/formal form; spoken form is Xīngqītiān.', exPinyin: 'Xīngqīrì shì jǐ hào?', exEnglish: 'What date is Sunday?' },
+      { id: 10, lesson: 'L9', pinyin: 'Xīngqītiān', english: 'Sunday (spoken)', note: 'Spoken form; written/formal form is Xīngqīrì.', exPinyin: 'Xīngqītiān wǒ chángcháng gēn Lín Nà qù shāngchǎng.', exEnglish: 'On Sundays I often go to the shopping mall with Lin Na.' },
+      { id: 11, lesson: 'L9', pinyin: 'xiàwǔ', english: 'afternoon', note: 'Time word; placed after larger time units (e.g., Xīngqīrì xiàwǔ).', exPinyin: 'Xiàwǔ wǒmen yǒu yí ge jùhuì.', exEnglish: 'In the afternoon we have a party.' },
+      { id: 12, lesson: 'L9', pinyin: 'jùhuì', english: 'party / get-together', note: 'Uses the measure word ge (yí ge jùhuì).', exPinyin: 'Wǒmen yǒu yí ge jùhuì, zhùhè tā de shēngri.', exEnglish: 'We are having a party to celebrate his birthday.' },
+      { id: 13, lesson: 'L9', pinyin: 'zhùhè', english: 'to congratulate', note: 'Used for congratulating someone on an occasion or milestone.', exPinyin: 'Wǒmen dōu lái zhùhè tā de shēngri.', exEnglish: 'We all come to congratulate him on his birthday.' },
+      { id: 14, lesson: 'L9', pinyin: 'shēngri', english: 'birthday', note: 'Note neutral tone on ri in shēngri.', exPinyin: 'Zhù nǐ shēngri kuàilè!', exEnglish: 'Happy birthday to you!' },
+      { id: 15, lesson: 'L9', pinyin: 'cānjiā', english: 'to attend / to take part in', note: 'Followed by an activity or event such as jùhuì.', exPinyin: 'Tài hǎo le! Wǒ dāngrán cānjiā.', exEnglish: 'Great! Of course I will attend.' },
+      { id: 16, lesson: 'L9', pinyin: 'dāngrán', english: 'of course', note: 'Adverb placed before the verb or at the start of a reply.', exPinyin: 'Wǒ dāngrán cānjiā.', exEnglish: 'Of course I will take part.' },
+      { id: 17, lesson: 'L9', pinyin: 'guò', english: 'to celebrate / to pass (time)', note: 'guò shēngri = to celebrate a birthday.', exPinyin: 'Zhōngguó rén guò shēngri de shíhou chī dàngāo ma?', exEnglish: 'Do Chinese people eat cake when celebrating birthdays?' },
+      { id: 18, lesson: 'L9', pinyin: 'de shíhou', english: 'when / at the time of', note: 'Placed after a verb phrase or time expression.', exPinyin: 'Guò shēngri de shíhou wǒmen chī shòumiàn.', exEnglish: 'When celebrating a birthday we eat longevity noodles.' },
+      { id: 19, lesson: 'L9', pinyin: 'chī', english: 'to eat', note: '1st tone; collocates with food nouns such as dàngāo and kǎoyā.', exPinyin: 'Jīntiān wǒmen chī Běijīng kǎoyā.', exEnglish: 'Today we are eating Beijing roast duck.' },
+      { id: 20, lesson: 'L9', pinyin: 'dàngāo', english: 'cake', note: 'shēngri dàngāo = birthday cake.', exPinyin: 'Wǒ mǎi yí ge dà dàngāo, hǎo ma?', exEnglish: 'I will buy a big cake, all right?' },
+      { id: 21, lesson: 'L9', pinyin: 'mǎi', english: 'to buy', note: '3rd tone (mǎi = to buy) vs 4th tone (mài = to sell).', exPinyin: 'Wǒ mǎi liǎng píng hóng pútaojiǔ.', exEnglish: 'I will buy two bottles of red wine.' },
+      { id: 22, lesson: 'L9', pinyin: 'píng', english: 'bottle (measure word)', note: 'Used for bottled drinks (yì píng jiǔ, liǎng píng pútaojiǔ).', exPinyin: 'Wǒ mǎi liǎng píng hóng pútaojiǔ.', exEnglish: 'I am buying two bottles of red wine.' },
+      { id: 23, lesson: 'L9', pinyin: 'hóng pútaojiǔ', english: 'red wine', note: 'hóng (red) + pútaojiǔ (grape wine).', exPinyin: 'Wǒmen hē hóng pútaojiǔ.', exEnglish: 'We drink red wine.' },
+      { id: 24, lesson: 'L9', pinyin: 'pútaojiǔ', english: 'grape wine / wine', note: 'Neutral tone on tao in pútaojiǔ.', exPinyin: 'Zhè shì Wáng Xiǎoyún de pútaojiǔ.', exEnglish: 'This is Wang Xiaoyun’s wine.' },
+      { id: 25, lesson: 'L9', pinyin: 'jiǔ', english: 'wine / alcohol / liquor', note: 'General term for alcoholic beverages.', exPinyin: 'Wǒmen hē shénme jiǔ?', exEnglish: 'What wine/drink shall we drink?' },
+      { id: 26, lesson: 'L9', pinyin: 'shàngwǔ', english: 'morning', note: 'Time word; placed after larger time units (e.g., míngtiān shàngwǔ).', exPinyin: 'Míngtiān shàngwǔ nǐ yǒu méiyǒu kè?', exEnglish: 'Do you have class tomorrow morning?' },
+      { id: 27, lesson: 'L9', pinyin: 'kè', english: 'class / lesson', note: 'yǒu kè = have class; shàngkè = attend class.', exPinyin: 'Wǒ shàngwǔ, xiàwǔ dōu yǒu kè.', exEnglish: 'I have classes in both the morning and the afternoon.' },
+      { id: 28, lesson: 'L9', pinyin: 'shíjiān', english: 'time', note: 'yǒu shíjiān = have free time.', exPinyin: 'Nǐ xīngqīrì yǒu shíjiān ma?', exEnglish: 'Do you have time on Sunday?' },
+      { id: 29, lesson: 'L9', pinyin: 'jǐ', english: 'how many / several', note: 'Used for small numbers under 10 (jǐ hào, xīngqī jǐ, jǐ suì).', exPinyin: 'Xīngqīrì shì jǐ hào?', exEnglish: 'What date is Sunday?' },
+      { id: 30, lesson: 'L9', pinyin: 'hào', english: 'day of the month (spoken)', note: 'Spoken form for calendar dates (e.g., shíyuè èrshíqī hào).', exPinyin: 'Xīngqīrì shì shíyuè èrshíqī hào.', exEnglish: 'Sunday is 27th October.' },
+      { id: 31, lesson: 'L9', pinyin: 'duō dà', english: 'how old', note: 'Standard phrase to ask someone’s age.', exPinyin: 'Tā jīnnián duō dà?', exEnglish: 'How old is he this year?' },
+      { id: 32, lesson: 'L9', pinyin: 'chūshēng', english: 'to be born', note: 'Preceded by the date of birth (Year + Month + Date + chūshēng).', exPinyin: 'Sòng Huá yī jiǔ bā èr nián shíyuè èrshíqī rì chūshēng.', exEnglish: 'Song Hua was born on 27th October 1982.' },
+      { id: 33, lesson: 'L9', pinyin: 'rì', english: 'day / date (written)', note: 'Written/formal form for calendar dates (e.g., èrshíqī rì).', exPinyin: 'Jīnnián shíyuè èrshíqī rì shì tā de shēngri.', exEnglish: '27th October this year is his birthday.' },
+      { id: 34, lesson: 'L9', pinyin: 'kuàilè', english: 'happy', note: 'Commonly used in holiday and birthday greetings.', exPinyin: 'Péngyoumen zhù Sòng Huá shēngri kuàilè.', exEnglish: 'His friends wish Song Hua a happy birthday.' },
+      { id: 35, lesson: 'L9', pinyin: 'piàoliang', english: 'pretty / beautiful', note: 'Note neutral tone on liang.', exPinyin: 'Dàngāo zhēn piàoliang!', exEnglish: 'The cake is really pretty!' },
+      { id: 36, lesson: 'L9', pinyin: 'kǎoyā', english: 'roast duck', note: 'Běijīng kǎoyā = Beijing roast duck.', exPinyin: 'Jīntiān wǒmen chī Běijīng kǎoyā.', exEnglish: 'Today we are eating Beijing roast duck.' },
+      { id: 37, lesson: 'L9', pinyin: 'jī', english: 'chicken', note: 'roast chicken = kǎojī; Year of the Rooster/Chicken = shǔ jī.', exPinyin: 'Wǒ hěn xǐhuan chī kǎojī.', exEnglish: 'I really like eating roast chicken.' },
+      { id: 38, lesson: 'L9', pinyin: 'hē', english: 'to drink', note: '1st tone; distinct from hé (and, 2nd tone).', exPinyin: 'Wǒmen hē shénme jiǔ?', exEnglish: 'What wine/drink shall we drink?' },
+      { id: 39, lesson: 'L9', pinyin: 'zài', english: 'again (in the future)', note: 'Adverb placed before a verb for repeated future action.', exPinyin: 'Shíyīyuè shí’èr hào wǒmen zài lái chī shòumiàn.', exEnglish: 'On 12th November we will come again to eat longevity noodles.' },
+      { id: 40, lesson: 'L9', pinyin: 'shòumiàn', english: '(birthday) longevity noodles', note: 'Traditional Chinese food eaten on birthdays.', exPinyin: 'Wǒmen hái chī shòumiàn.', exEnglish: 'We also eat longevity noodles.' },
+      { id: 41, lesson: 'L9', pinyin: 'miàn', english: 'noodles', note: 'Short form of miàntiáo / shòumiàn.', exPinyin: 'Chī shòumiàn? Zhēn yǒu yìsi.', exEnglish: 'Eating longevity noodles? How interesting.' },
+      { id: 42, lesson: 'L9', pinyin: 'zhōngcān', english: 'Chinese food', note: 'Included supplementary exception from Lesson 9.', exPinyin: 'Wǒmen jīntiān chī zhōngcān.', exEnglish: 'We are eating Chinese food today.' },
+      { id: 43, lesson: 'L9', pinyin: 'xīcān', english: 'Western food', note: 'Included supplementary exception from Lesson 9.', exPinyin: 'Nǐ xǐhuan chī zhōngcān háishi xīcān?', exEnglish: 'Do you prefer eating Chinese food or Western food?' },
+      { id: 44, lesson: 'L9', pinyin: 'chá', english: 'tea', note: 'Collocates with hē (to drink).', exPinyin: 'Nǐ hē chá ma?', exEnglish: 'Do you drink tea?' },
+      { id: 45, lesson: 'L9', pinyin: 'nǚ’ér', english: 'daughter', note: 'Included supplementary exception; apostrophe separates syllables.', exPinyin: 'Tā yǒu yí ge nǚ’ér.', exEnglish: 'She has one daughter.' },
+      { id: 46, lesson: 'L9', pinyin: 'érzi', english: 'son', note: 'Included supplementary exception; neutral tone on zi.', exPinyin: 'Zhè shì wǒ de érzi.', exEnglish: 'This is my son.' },
+      { id: 47, lesson: 'L9', pinyin: 'wǎnshang', english: 'evening / night', note: 'Note neutral tone on shang.', exPinyin: 'Wǒmen wǎnshang qù chī kǎoyā.', exEnglish: 'We are going to eat roast duck in the evening.' },
+      { id: 48, lesson: 'L9', pinyin: 'diàn', english: 'shop / store', note: 'Included supplementary exception (e.g., shūdiàn, kǎoyādiàn).', exPinyin: 'Tāmen zài Běijīng kǎoyādiàn chī kǎoyā.', exEnglish: 'They eat roast duck at a Beijing roast duck shop.' },
+
+      // --- LESSON 10 ---
+      { id: 49, lesson: 'L10', pinyin: 'zài', english: 'at / in / on', note: 'Preposition placed before a place word and main verb.', exPinyin: 'Dàwéi, nǐ zài zhèr mǎi shénme?', exEnglish: 'Dawei, what are you buying here?' },
+      { id: 50, lesson: 'L10', pinyin: 'guāngpán', english: 'CD / compact disc', note: 'Uses the measure word zhāng (yì zhāng guāngpán).', exPinyin: 'Wǒ mǎi yīnyuè guāngpán.', exEnglish: 'I am buying music CDs.' },
+      { id: 51, lesson: 'L10', pinyin: 'yīnyuè', english: 'music', note: 'Zhōngguó yīnyuè = Chinese music.', exPinyin: 'Nǐ xǐhuan shénme yīnyuè?', exEnglish: 'What music do you like?' },
+      { id: 52, lesson: 'L10', pinyin: 'chángcháng', english: 'often', note: 'Adverb placed before the verb; negative is bù cháng.', exPinyin: 'Nǐ chángcháng lái zhèr ma?', exEnglish: 'Do you often come here?' },
+      { id: 53, lesson: 'L10', pinyin: 'bù cháng', english: 'not often', note: 'Negative form of chángcháng / cháng.', exPinyin: 'Wǒ bù cháng lái zhèr.', exEnglish: 'I do not come here often.' },
+      { id: 54, lesson: 'L10', pinyin: 'gēn', english: 'with / to follow', note: 'gēn + Person + Verb.', exPinyin: 'Gēn wǒ lái, wǒ yě mǎi běnzi.', exEnglish: 'Come with me, I am also buying exercise books.' },
+      { id: 55, lesson: 'L10', pinyin: 'shāngchǎng', english: 'shopping mall', note: 'Uses measure word ge (zhège shāngchǎng).', exPinyin: 'Zhège shāngchǎng hěn dà.', exEnglish: 'This shopping mall is very big.' },
+      { id: 56, lesson: 'L10', pinyin: 'yǒumíng', english: 'famous / well-known', note: 'Predicate adjective (hěn yǒumíng) or modifier (yǒumíng de shū).', exPinyin: 'Zhè zhāng hěn hǎo, shì “Liáng Zhù”, hěn yǒumíng.', exEnglish: 'This CD is very good; it is “Liang Zhu”, very famous.' },
+      { id: 57, lesson: 'L10', pinyin: 'shū', english: 'book', note: 'Uses the measure word běn (yì běn shū).', exPinyin: 'Zhèr yǒu méiyǒu shū hé bàozhǐ?', exEnglish: 'Are there books and newspapers here?' },
+      { id: 58, lesson: 'L10', pinyin: 'bàozhǐ', english: 'newspaper', note: 'Uses the measure word fèn (yí fèn bàozhǐ).', exPinyin: 'Zhèr méiyǒu shū, yě méiyǒu bàozhǐ.', exEnglish: 'There are no books here, nor any newspapers.' },
+      { id: 59, lesson: 'L10', pinyin: 'běnzi', english: 'exercise book / notebook', note: 'Uses measure word ge (yí ge běnzi).', exPinyin: 'Běnzi ne? Yǒu, zài nàr mǎi.', exEnglish: 'What about exercise books? Yes, they are bought over there.' },
+      { id: 60, lesson: 'L10', pinyin: 'nàr', english: 'there', note: '4th tone (nàr = there) vs 3rd tone (nǎr = where).', exPinyin: 'Tā zài nàr mǎi yīnyuè guāngpán.', exEnglish: 'He is buying music CDs over there.' },
+      { id: 61, lesson: 'L10', pinyin: 'Liáng Zhù', english: 'Liang Zhu (Butterfly Lovers violin concerto)', note: 'Proper noun from Lesson 10 Dialogue 1.', exPinyin: '“Liáng Zhù” hěn yǒumíng, wàiguó péngyou yě xǐhuan.', exEnglish: '“Liang Zhu” is very famous; foreign friends like it too.' },
+      { id: 62, lesson: 'L10', pinyin: 'xiānsheng', english: 'Mr / sir / husband', note: 'Neutral tone on sheng; polite title for an adult man.', exPinyin: 'Xiānsheng, nín yào shénme?', exEnglish: 'Sir, what would you like?' },
+      { id: 63, lesson: 'L10', pinyin: 'yào', english: 'to want / would like', note: 'Commonly used when ordering or buying items.', exPinyin: 'Nín hái yào shénme? Bú yào le, xièxie.', exEnglish: 'What else would you like? Nothing else, thank you.' },
+      { id: 64, lesson: 'L10', pinyin: 'shīfu', english: 'master worker / polite form of address', note: 'Neutral tone on fu.', exPinyin: 'Nín hǎo, shīfu! Qǐngwèn, zhè shì shénme?', exEnglish: 'Hello, master! Excuse me, what is this?' },
+      { id: 65, lesson: 'L10', pinyin: 'xiāngjiāo píngguǒ', english: 'banana-flavoured apple', note: 'From Lesson 10 Dialogue 2.', exPinyin: 'Zhè jiào xiāngjiāo píngguǒ.', exEnglish: 'This is called a banana-flavoured apple.' },
+      { id: 66, lesson: 'L10', pinyin: 'xiāngjiāo', english: 'banana', note: 'Measured by jīn (weight) or ge / gēn.', exPinyin: 'Yì jīn xiāngjiāo duōshao qián?', exEnglish: 'How much is one jin of bananas?' },
+      { id: 67, lesson: 'L10', pinyin: 'píngguǒ', english: 'apple', note: 'Measured by ge (yí ge píngguǒ) or jīn (yì jīn píngguǒ).', exPinyin: 'Wǒ mǎi sān jīn xiāngjiāo hé liǎng jīn píngguǒ.', exEnglish: 'I am buying three jin of bananas and two jin of apples.' },
+      { id: 68, lesson: 'L10', pinyin: 'zěnme', english: 'how', note: 'Placed before a verb (zěnme shuō, zěnme zuò).', exPinyin: 'Zhège Hànyǔ zěnme shuō?', exEnglish: 'How do you say this in Chinese?' },
+      { id: 69, lesson: 'L10', pinyin: 'róngyì', english: 'easy', note: 'Predicate adjective: hěn róngyì / bù róngyì.', exPinyin: 'Nín gēn wǒ xué, hěn róngyì.', exEnglish: 'If you learn with me, it is very easy.' },
+      { id: 70, lesson: 'L10', pinyin: 'pútao', english: 'grape', note: 'Neutral tone on tao.', exPinyin: 'Nà shì pútao.', exEnglish: 'Those are grapes.' },
+      { id: 71, lesson: 'L10', pinyin: 'jīn', english: 'half a kilogram / 500g', note: '2 jīn = 1 gōngjīn (1 kilogram).', exPinyin: 'Yì jīn píngguǒ, liǎng jīn pútao.', exEnglish: 'One jin of apples, two jin of grapes.' },
+      { id: 72, lesson: 'L10', pinyin: 'qián', english: 'money', note: 'duōshao qián = how much money?', exPinyin: 'Gěi nín qián.', exEnglish: 'Here is the money for you.' },
+      { id: 73, lesson: 'L10', pinyin: 'guì', english: 'expensive', note: 'Opposite of piányi (cheap).', exPinyin: 'Nín de píngguǒ zhēn guì.', exEnglish: 'Your apples are really expensive.' },
+      { id: 74, lesson: 'L10', pinyin: 'zuò', english: 'to do / to be / to make', note: 'zuò ge péngyou = become friends.', exPinyin: 'Hǎo, zuò ge péngyou, sān kuài qián yì jīn.', exEnglish: 'All right, let’s be friends, three yuan per jin.' },
+      { id: 75, lesson: 'L10', pinyin: 'sòng', english: 'to give as a present / to deliver', note: 'Takes double objects: sòng + Person + Thing.', exPinyin: 'Wǒ zài sòng nín yí ge píngguǒ.', exEnglish: 'I will also give you an apple as a gift.' },
+      { id: 76, lesson: 'L10', pinyin: 'gěi', english: 'to give', note: 'Takes double objects: gěi + Person + Thing/Money.', exPinyin: 'Nín gěi wǒ èrshí kuài qián.', exEnglish: 'You give me twenty yuan.' },
+      { id: 77, lesson: 'L10', pinyin: 'zhǎo (qián)', english: 'to give change', note: 'Takes double objects: zhǎo + Person + Change.', exPinyin: 'Wǒ zhǎo nín liù kuài.', exEnglish: 'I give you six yuan change.' },
+      { id: 78, lesson: 'L10', pinyin: 'piányi', english: 'cheap / inexpensive', note: 'Included supplementary exception from Lesson 10.', exPinyin: 'Zhège shāngchǎng de dōngxi hěn piányi.', exEnglish: 'The things in this shopping mall are very cheap.' },
+      { id: 79, lesson: 'L10', pinyin: 'běn', english: 'measure word for books and notebooks', note: 'Included supplementary exception (yì běn shū).', exPinyin: 'Tā yào sòng dìdi yì běn “Zhōngguó Gōngfu”.', exEnglish: 'He wants to give his younger brother a copy of “Chinese Kung Fu”.' },
+      { id: 80, lesson: 'L10', pinyin: 'mài', english: 'to sell', note: '4th tone (mài = to sell) vs 3rd tone (mǎi = to buy).', exPinyin: 'Zhège shāngchǎng bú mài shū, yě bú mài bàozhǐ.', exEnglish: 'This shopping mall does not sell books, nor does it sell newspapers.' },
+      { id: 81, lesson: 'L10', pinyin: 'dōngxi', english: 'thing / stuff', note: 'Included supplementary exception; neutral tone on xi.', exPinyin: 'Shāngchǎng li dōngxi hěn duō.', exEnglish: 'There are many things in the shopping mall.' }
+    ];
+
+    // =========================================================================
+    // 2. SIMILAR WORDS DATA (29 Pairs & Groups — Pinyin + British English only)
+    // =========================================================================
+    const similarWordsList = [
+      {
+        category: 'Age vs Calendar Year',
+        items: [
+          { pinyin: 'suì', meaning: 'year(s) of age', ex: 'Tā jīnnián èrshí suì.' },
+          { pinyin: 'nián', meaning: 'calendar year', ex: 'yī jiǔ bā èr nián' }
+        ],
+        tip: 'Use suì for age (èrshí suì = 20 years old); use nián for calendar years or duration of years.'
+      },
+      {
+        category: '“How is...” vs “How to say”',
+        items: [
+          { pinyin: 'zěnmeyàng', meaning: 'how is... / what is... like? (end)', ex: 'Zhè zhāng guāngpán zěnmeyàng?' },
+          { pinyin: 'zěnme shuō', meaning: 'how to say (before verb)', ex: 'Zhège Hànyǔ zěnme shuō?' }
+        ],
+        tip: 'zěnmeyàng goes at the END of a clause; zěnme goes BEFORE a verb.'
+      },
+      {
+        category: 'Age vs Quantity',
+        items: [
+          { pinyin: 'duō dà', meaning: 'how old', ex: 'Tā jīnnián duō dà?' },
+          { pinyin: 'duōshao', meaning: 'how many / how much', ex: 'Yì jīn píngguǒ duōshao qián?' }
+        ],
+        tip: 'duō dà asks someone’s age; duōshao asks quantity or price.'
+      },
+      {
+        category: 'Question vs Number 7',
+        items: [
+          { pinyin: 'jǐ yuè', meaning: 'which month? (3rd tone jǐ)', ex: 'Jīntiān jǐ yuè jǐ hào?' },
+          { pinyin: 'qī yuè', meaning: 'July (1st tone qī)', ex: 'Qī yuè hěn rè.' }
+        ],
+        tip: 'Careful with tones: 3rd-tone jǐ asks “which month”, while 1st-tone qī means “July”.'
+      },
+      {
+        category: 'Tone Trap: Buy vs Sell',
+        items: [
+          { pinyin: 'mǎi', meaning: 'to buy (3rd tone)', ex: 'Wǒ mǎi yīnyuè guāngpán.' },
+          { pinyin: 'mài', meaning: 'to sell (4th tone)', ex: 'Zhège shāngchǎng bú mài shū.' }
+        ],
+        tip: '3rd tone mǎi = buy; 4th tone mài = sell.'
+      },
+      {
+        category: 'Two Ways to Say “Happy”',
+        items: [
+          { pinyin: 'kuàilè', meaning: 'happy / joyful (greetings)', ex: 'Zhù nǐ shēngri kuàilè!' },
+          { pinyin: 'gāoxìng', meaning: 'glad / pleased (feeling)', ex: 'Nǐmen lái, wǒ hěn gāoxìng.' }
+        ],
+        tip: 'kuàilè is used in greetings (shēngri kuàilè); gāoxìng describes feeling pleased (hěn gāoxìng).'
+      },
+      {
+        category: 'Tone Trap: Drink vs And',
+        items: [
+          { pinyin: 'hē', meaning: 'to drink (1st tone)', ex: 'Wǒmen hē hóng pútaojiǔ.' },
+          { pinyin: 'hé', meaning: 'and / with (2nd tone)', ex: 'chī kǎoyā hé shòumiàn' }
+        ],
+        tip: '1st tone hē = drink; 2nd tone hé = and.'
+      },
+      {
+        category: 'Three “jiao” Words',
+        items: [
+          { pinyin: 'jiào', meaning: 'to be called (4th tone)', ex: 'Zhè jiào xiāngjiāo píngguǒ.' },
+          { pinyin: 'jiāo', meaning: 'to teach (1st tone)', ex: 'Wáng lǎoshī jiāo wǒmen Hànyǔ.' },
+          { pinyin: 'jiàoshòu', meaning: 'professor (4th + 4th)', ex: 'Zhāng jiàoshòu hěn yǒumíng.' }
+        ],
+        tip: 'jiào (4th) = be called; jiāo (1st) = teach; jiàoshòu = professor.'
+      },
+      {
+        category: 'Homophone Trap: zài (at) vs zài (again)',
+        items: [
+          { pinyin: 'zài (at / in / on)', meaning: 'preposition before a place word', ex: 'Wǒ zài zhèr mǎi guāngpán.' },
+          { pinyin: 'zài (again)', meaning: 'adverb before a verb (future repetition)', ex: 'Shíyīyuè shí’èr hào wǒmen zài lái chī shòumiàn.' }
+        ],
+        tip: 'Both have identical pronunciation and 4th tone (zài): zài + Place = “at / in” (zài zhèr, zài nàr), whereas zài + Verb = “again” (zài lái, zài sòng).'
+      },
+      {
+        category: 'Zodiac Horse vs Read Book',
+        items: [
+          { pinyin: 'shǔ mǎ', meaning: 'born in the Year of the Horse (3rd + 3rd)', ex: 'Wǒ bàba shǔ mǎ.' },
+          { pinyin: 'kàn shū', meaning: 'to read a book (4th + 1st)', ex: 'Tā zài shūdiàn kàn shū.' }
+        ],
+        tip: 'shǔ (3rd tone) = zodiac sign; shū (1st tone) = book.'
+      },
+      {
+        category: 'This vs Here',
+        items: [
+          { pinyin: 'zhè', meaning: 'this', ex: 'Zhè shì shēngri dàngāo.' },
+          { pinyin: 'zhèr', meaning: 'here (zhè + r)', ex: 'Wǒ zài zhèr mǎi guāngpán.' }
+        ],
+        tip: 'Adding -r turns “this” (zhè) into the place word “here” (zhèr).'
+      },
+      {
+        category: 'That vs There',
+        items: [
+          { pinyin: 'nà', meaning: 'that (4th tone)', ex: 'Nà shì pútao.' },
+          { pinyin: 'nàr', meaning: 'there (4th tone + r)', ex: 'Zài nàr mǎi běnzi.' }
+        ],
+        tip: 'Adding -r turns “that” (nà) into the place word “there” (nàr).'
+      },
+      {
+        category: 'Which vs Where',
+        items: [
+          { pinyin: 'nǎ', meaning: 'which (3rd tone)', ex: 'Nǐ de shēngri shì nǎ tiān?' },
+          { pinyin: 'nǎr', meaning: 'where (3rd tone + r)', ex: 'Nín zài nǎr gōngzuò?' }
+        ],
+        tip: '3rd tone nǎ = which; 3rd tone nǎr = where.'
+      },
+      {
+        category: 'Want vs Have',
+        items: [
+          { pinyin: 'yào', meaning: 'to want (4th tone)', ex: 'Xiānsheng, nín yào shénme?' },
+          { pinyin: 'yǒu', meaning: 'to have / there is (3rd tone)', ex: 'Míngtiān shàngwǔ nǐ yǒu kè ma?' }
+        ],
+        tip: '4th tone yào = want; 3rd tone yǒu = have / exist.'
+      },
+      {
+        category: 'Sit Here vs Do What',
+        items: [
+          { pinyin: 'zuò zhèr', meaning: 'sit here', ex: 'Qǐng zuò zhèr!' },
+          { pinyin: 'zuò shénme', meaning: 'do what', ex: 'Nǐ xīngqītiān zuò shénme?' }
+        ],
+        tip: 'Both are pronounced zuò (4th tone): “sit” (zuò zhèr) vs “do/make” (zuò shénme).'
+      },
+      {
+        category: '45 Minutes vs Attend Class',
+        items: [
+          { pinyin: 'sān kè', meaning: '45 minutes (three quarters of an hour)', ex: 'Xiànzài shí diǎn sān kè. (It is 10:45 now.)' },
+          { pinyin: 'shàngkè', meaning: 'to attend class / start a lesson', ex: 'Wǒmen shàngwǔ bā diǎn shàngkè.' }
+        ],
+        tip: 'yí kè = 15 minutes (one quarter); sān kè = 45 minutes (three quarters of an hour). shàngkè means to attend or start a lesson.'
+      },
+      {
+        category: 'Also Have vs Not Yet',
+        items: [
+          { pinyin: 'háiyǒu', meaning: 'also have / in addition', ex: 'Wǒ háiyǒu yì běn Hànyǔ shū. (I also have one Chinese book.)' },
+          { pinyin: 'hái méiyǒu', meaning: 'not yet / still do not have', ex: 'Wǒ hái méiyǒu mǎi dàngāo.' }
+        ],
+        tip: 'háiyǒu = also have / in addition; hái méiyǒu = have not yet done something.'
+      },
+      {
+        category: '“yī” Tone Sandhi (5 Individual Examples)',
+        fullWidth: true,
+        items: [
+          { pinyin: 'yíbiàn', meaning: 'once / one time through', ex: 'Qǐng nǐ zài shuō yíbiàn.' },
+          { pinyin: 'yíxià', meaning: 'a bit / briefly', ex: 'Wǒ jièshào yíxià, zhè shì Wáng lǎoshī.' },
+          { pinyin: 'yígòng', meaning: 'altogether / in total', ex: 'Yígòng shísì kuài qián.' },
+          { pinyin: 'yìdiǎnr', meaning: 'a little / a bit', ex: 'Wǒ huì shuō yìdiǎnr Hànyǔ.' },
+          { pinyin: 'yìjīn', meaning: 'one jin (500g)', ex: 'Yì jīn píngguǒ duōshao qián?' }
+        ],
+        tip: 'yī changes to 2nd tone (yí) before a 4th tone (yíbiàn, yíxià, yígòng), and changes to 4th tone (yì) before 1st, 2nd, or 3rd tones (yìjīn, yìdiǎnr).'
+      },
+      {
+        category: '“wài / yǔ” Vocabulary Cluster',
+        items: [
+          { pinyin: 'wàiyǔ / yǔyán', meaning: 'foreign language / language', ex: 'Wǒ zài Yǔyán Xuéyuàn xuéxí.' },
+          { pinyin: 'wàiguó / wàipó', meaning: 'foreign country / maternal grandmother', ex: 'À, nín shì wàiguó rén!' }
+        ],
+        tip: 'wài means outer/foreign (wàiguó rén = foreigner; Yǔyán Xuéyuàn = Language Institute).'
+      },
+      {
+        category: 'Return vs Can (Skill)',
+        items: [
+          { pinyin: 'huí', meaning: 'to return / go back (2nd tone)', ex: 'Wǒ xiàwǔ huí xuéyuàn.' },
+          { pinyin: 'huì', meaning: 'can (learned skill) / will (4th tone)', ex: 'Wǒ huì shuō yìdiǎnr Hànyǔ.' }
+        ],
+        tip: '2nd tone huí = return to a place; 4th tone huì = learned ability.'
+      },
+      {
+        category: 'Two Ways to Say “Know”',
+        items: [
+          { pinyin: 'rènshi', meaning: 'to know / recognise (person or item)', ex: 'Nín bú rènshi ma? Zhè shì xiāngjiāo píngguǒ.' },
+          { pinyin: 'zhīdào', meaning: 'to know (a fact or information)', ex: 'Wǒ zhīdào tā de shēngri.' }
+        ],
+        tip: 'rènshi = recognise a person or object; zhīdào = know a fact.'
+      },
+      {
+        category: 'Daily Routine Antonyms',
+        items: [
+          { pinyin: 'qǐchuáng', meaning: 'to get up / get out of bed', ex: 'Wǒ zǎoshang qī diǎn qǐchuáng.' },
+          { pinyin: 'shuìjiào', meaning: 'to sleep / go to bed', ex: 'Tā wǎnshang shíyī diǎn shuìjiào.' }
+        ],
+        tip: 'Opposite daily actions: qǐchuáng (get up) vs shuìjiào (go to bed).'
+      },
+      {
+        category: '“wèntí” Phrases',
+        items: [
+          { pinyin: 'méi wèntí', meaning: 'no problem!', ex: 'Hǎo, méi wèntí!' },
+          { pinyin: 'wèn wèntí', meaning: 'to ask a question', ex: 'Xuésheng chángcháng wèn lǎoshī wèntí.' }
+        ],
+        tip: 'wèntí means both “problem” and “question”.'
+      },
+      {
+        category: 'Modal Verbs',
+        items: [
+          { pinyin: 'néng', meaning: 'can (ability / schedule possibility)', ex: 'Nǐ xīngqīrì néng lái ma?' },
+          { pinyin: 'kěyǐ', meaning: 'may / can (permission)', ex: 'Zhèr kěyǐ mǎi běnzi ma?' },
+          { pinyin: 'huì', meaning: 'can (learned skill)', ex: 'Tā huì zuò dàngāo.' }
+        ],
+        tip: 'Permission = kěyǐ; Learned skill = huì; Physical/schedule possibility = néng.'
+      },
+      {
+        category: 'Giving & Change Verbs',
+        items: [
+          { pinyin: 'gěi', meaning: 'to give', ex: 'Nín gěi wǒ èrshí kuài qián.' },
+          { pinyin: 'sòng', meaning: 'to give as a gift', ex: 'Wǒ zài sòng nín yí ge píngguǒ.' },
+          { pinyin: 'zhǎo', meaning: 'to give change', ex: 'Wǒ zhǎo nín liù kuài.' }
+        ],
+        tip: 'All three take double objects: Verb + Person + Thing/Money.'
+      },
+      {
+        category: 'Movement & Location Verbs',
+        items: [
+          { pinyin: 'qù / lái', meaning: 'go (away) / come (towards speaker)', ex: 'qù shāngchǎng / zài lái zhèr' },
+          { pinyin: 'huí / dào / zài', meaning: 'return / arrive / be located at', ex: 'huí jiā / dào Běijīng / zài zhèr' }
+        ],
+        tip: 'qù = go; lái = come; huí = return; dào = arrive; zài = be at.'
+      },
+      {
+        category: 'Relative Time (Last / Next)',
+        items: [
+          { pinyin: 'shàng ge', meaning: 'last / previous (shàng ge xīngqī, shàng ge yuè)', ex: 'shàng ge xīngqīsì' },
+          { pinyin: 'xià ge', meaning: 'next (xià ge xīngqī, xià ge yuè)', ex: 'xià ge yuè qī hào' }
+        ],
+        tip: 'shàng refers to past time (“last”), while xià refers to future time (“next”).'
+      },
+      {
+        category: 'Earlier vs Later vs Faster',
+        items: [
+          { pinyin: 'zǎo diǎnr', meaning: 'a little earlier', ex: 'Míngtiān qǐng zǎo diǎnr lái.' },
+          { pinyin: 'wǎn diǎnr', meaning: 'a little later', ex: 'Wǒmen wǎn diǎnr qù.' },
+          { pinyin: 'kuài diǎnr', meaning: 'a little faster / hurry up', ex: 'Kuài diǎnr! Wǒmen yào shàngkè le.' }
+        ],
+        tip: 'Adjective + diǎnr softens requests or urges someone: zǎo diǎnr (earlier), wǎn diǎnr (later), kuài diǎnr (faster / hurry up).'
+      },
+      {
+        category: 'Play Ball Sports vs Play Casually',
+        items: [
+          { pinyin: 'dǎ qiú', meaning: 'play ball sports (basketball, tennis, etc.)', ex: 'Tā chángcháng gēn péngyou dǎ qiú.' },
+          { pinyin: 'wán qiú', meaning: 'play casually with a ball', ex: 'Háizi zài wán qiú.' }
+        ],
+        tip: 'dǎ qiú is used for structured ball sports played with hands/rackets.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. GRAMMAR DATA (STRICTLY RULES 1 TO 10)
+    // =========================================================================
+    const grammarPoints = [
+      {
+        id: 'g-date',
+        number: '01',
+        title: 'Date & Day of Week Order',
+        pinyinTag: 'nián + yuè + rì / hào + xīngqī',
+        formulaHtml: 'Year (<span class="text-rose-400 font-black">nián</span>) &nbsp;+&nbsp; Month (<span class="text-sky-400 font-black">yuè</span>) &nbsp;+&nbsp; Date (<span class="text-emerald-400 font-black">rì</span> / <span class="text-emerald-400 font-black">hào</span>) &nbsp;+&nbsp; Day of Week (<span class="text-purple-300 font-black">xīngqī</span>)',
+        explanationHtml: 'Chinese dates always move from the LARGEST unit to the SMALLEST unit: <span class="font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">nián</span> (year) &rarr; <span class="font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">yuè</span> (month) &rarr; <span class="font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">rì / hào</span> (date) &rarr; <span class="font-bold text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded">xīngqī</span> (day of the week). Years are read digit-by-digit (yī jiǔ bā èr <span class="font-bold text-rose-700">nián</span>). Spoken Mandarin uses <span class="font-bold text-emerald-700">hào</span> for dates and <span class="font-bold text-purple-700">xīngqī</span>tiān / <span class="font-bold text-purple-700">xīngqī</span>rì for Sunday; written Mandarin uses <span class="font-bold text-emerald-700">rì</span>.',
+        tables: [
+          {
+            caption: 'Visual Date & Day of Week Order Table',
+            headers: [
+              'Year (<span class="text-rose-300">nián</span>)',
+              'Month (<span class="text-sky-300">yuè</span>)',
+              'Date (<span class="text-emerald-300">rì / hào</span>)',
+              'Day of Week (<span class="text-purple-300">xīngqī</span>)',
+              'Meaning'
+            ],
+            rows: [
+              [
+                'yī jiǔ bā èr <span class="text-rose-600 font-black">nián</span>',
+                'shí<span class="text-blue-600 font-black">yuè</span>',
+                'èrshíqī <span class="text-emerald-600 font-black">rì</span>',
+                '—',
+                '27th October 1982 (written)'
+              ],
+              [
+                'Èr líng yī líng <span class="text-rose-600 font-black">nián</span>',
+                'shí’èr <span class="text-blue-600 font-black">yuè</span>',
+                'èrshíwǔ <span class="text-emerald-600 font-black">rì</span>',
+                '<span class="text-purple-700 font-black">Xīngqī</span>liù',
+                'Saturday, 25th December 2010'
+              ],
+              [
+                '—',
+                'jiǔ <span class="text-blue-600 font-black">yuè</span>',
+                'èrshí <span class="text-emerald-600 font-black">hào</span>',
+                '<span class="text-purple-700 font-black">Xīngqī</span>sì',
+                'Thursday, 20th September (spoken)'
+              ]
+            ]
+          }
+        ],
+        mistake: 'Incorrect: shíyuè èrshíqī hào yī jiǔ bā èr nián  →  Correct: yī jiǔ bā èr nián shíyuè èrshíqī hào'
+      },
+      {
+        id: 'g-time',
+        number: '02',
+        title: 'Time Words Order in a Sentence',
+        pinyinTag: 'S + TW + Predicate  or  TW + S + Predicate',
+        formula: 'Table A: Subject + [Time Word] + Predicate   OR   Table B: [Time Word] + Subject + Predicate',
+        explanation: 'Time words NEVER go at the end of a Chinese sentence! Place them right after the Subject (Table A) or before the Subject for emphasis (Table B). When combining two time words, put the larger unit before the smaller unit (míngtiān shàngwǔ, Xīngqīrì xiàwǔ).',
+        tables: [
+          {
+            caption: 'Table A: Subject + Time Word + Predicate',
+            headers: ['Subject', 'Time Word (Larger &rarr; Smaller)', 'Predicate (V + O / Adj)'],
+            rows: [
+              ['Wǒ', '<span class="text-indigo-700">míngtiān shàngwǔ</span>', 'yǒu kè.'],
+              ['Nǐ', '<span class="text-indigo-700">xīngqīrì</span>', 'yǒu shíjiān ma?'],
+              ['Sòng Huá', '<span class="text-indigo-700">yī jiǔ bā èr nián shíyuè èrshíqī rì</span>', 'chūshēng.'],
+              ['Wǒ', '<span class="text-indigo-700">jīntiān</span>', 'hěn máng.']
+            ]
+          },
+          {
+            caption: 'Table B: Time Word + Subject + Predicate (Emphasis on Time)',
+            headers: ['Time Word (Larger &rarr; Smaller)', 'Subject', 'Predicate (V + O / Adj)'],
+            rows: [
+              ['<span class="text-indigo-700">Míngtiān shàngwǔ</span>', 'nǐ', 'yǒu méiyǒu kè?'],
+              ['<span class="text-indigo-700">Jīntiān</span>', 'wǒmen', 'chī Běijīng kǎoyā.'],
+              ['<span class="text-indigo-700">Shíyīyuè shí’èr hào</span>', 'wǒmen', 'zài lái chī shòumiàn.']
+            ]
+          }
+        ],
+        mistake: 'Incorrect: Wǒmen chī kǎoyā jīntiān.  →  Correct: Wǒmen jīntiān chī kǎoyā.'
+      },
+      {
+        id: 'g-place',
+        number: '03',
+        title: 'Place Words Order: zài + Place Word + Verb + Object',
+        pinyinTag: 'Textbook Table (Lesson 10, p. 165)',
+        formula: 'Subject  +  zài + Place Word (Pr / N)  +  Verb  +  Object',
+        explanation: 'When "zài" acts as a preposition ("at / in / on"), it combines with a place word or noun to form a prepositional phrase placed BEFORE the main verb to indicate where an action occurs.',
+        tables: [
+          {
+            caption: 'Place Words Sentence Structure Table',
+            headers: ['Subject', 'zài + Place Word (Pr / N)', 'Verb', 'Object'],
+            rows: [
+              ['Wǒ', '<span class="text-sky-700">zài zhèr</span>', 'mǎi', 'guāngpán.'],
+              ['Nín', '<span class="text-sky-700">zài nǎr</span>', 'gōngzuò?', '—'],
+              ['Tā', '<span class="text-sky-700">bú zài Yǔyán Xuéyuàn</span>', 'xuéxí.', '—']
+            ]
+          }
+        ],
+        examples: [
+          { pinyin: 'Wǒ zài zhèr mǎi guāngpán.', en: 'I buy CDs here.' },
+          { pinyin: 'Nín zài nǎr gōngzuò? Wǒ zài Yǔyán Xuéyuàn xuéxí.', en: 'Where do you work? I study at the Language Institute.' }
+        ],
+        mistake: 'Incorrect: Wǒ xuéxí zài Yǔyán Xuéyuàn.  →  Correct: Wǒ zài Yǔyán Xuéyuàn xuéxí.'
+      },
+      {
+        id: 'g-gen',
+        number: '04',
+        title: 'gēn + Person + Verb + Object',
+        pinyinTag: 'Textbook Table (Lesson 10, p. 165)',
+        formula: 'Subject  +  gēn + Person (Pr / N)  +  Verb  +  Object',
+        explanation: 'The preposition "gēn" ("with") combines with a noun or pronoun and is placed BEFORE the predicative verb to show doing an action together with someone.',
+        tables: [
+          {
+            caption: 'gēn + Person Sentence Structure Table',
+            headers: ['Subject', 'gēn + Person (Pr / N)', 'Verb', 'Object'],
+            rows: [
+              ['Wǒ', '<span class="text-emerald-700">gēn Lìbō</span>', 'lái', 'zhèr.'],
+              ['(Nǐ)', '<span class="text-emerald-700">gēn wǒ</span>', 'lái.', '—'],
+              ['Nín', '<span class="text-emerald-700">gēn wǒ</span>', 'xué.', '—']
+            ]
+          }
+        ],
+        examples: [
+          { pinyin: 'Xīngqītiān wǒ chángcháng gēn Lín Nà qù xiǎo shāngchǎng.', en: 'On Sundays I often go to the small shopping mall with Lin Na.' },
+          { pinyin: 'Nín gēn wǒ xué, hěn róngyì.', en: 'If you learn with me, it is very easy.' }
+        ],
+        mistake: 'Incorrect: Nǐ lái gēn wǒ.  →  Correct: Nǐ gēn wǒ lái.'
+      },
+      {
+        id: 'g-double',
+        number: '05',
+        title: 'Double-Object Verbs: gěi / sòng / zhǎo',
+        pinyinTag: 'Textbook Table (Lesson 10, p. 165)',
+        formula: 'Subject  +  gěi / sòng / zhǎo  +  Object 1 (Person)  +  Object 2 (Thing)',
+        explanation: 'Certain verbs take two objects directly without a preposition: Object 1 refers to the PERSON (recipient), and Object 2 refers to the THING or MONEY. Note that not all Chinese verbs can take double objects.',
+        tables: [
+          {
+            caption: 'Double-Object Verbs Table',
+            headers: ['Subject', 'Verb (gěi / sòng / zhǎo)', 'Object 1 (Person)', 'Object 2 (Thing / Money)'],
+            rows: [
+              ['Nín', '<span class="text-indigo-700">gěi</span>', 'wǒ', 'èrshí kuài qián.'],
+              ['(Wǒ)', '<span class="text-indigo-700">sòng</span>', 'nín', 'yí ge píngguǒ.'],
+              ['Wǒ', '<span class="text-indigo-700">zhǎo</span>', 'nín', 'shí kuài qián.']
+            ]
+          }
+        ],
+        examples: [
+          { pinyin: 'Nín gěi wǒ èrshí kuài qián, wǒ zhǎo nín liù kuài.', en: 'You give me twenty yuan, and I give you six yuan change.' },
+          { pinyin: 'Wǒ zài sòng nín yí ge píngguǒ.', en: 'I will also give you one apple as a gift.' }
+        ],
+        mistake: 'Incorrect: Gěi èrshí kuài qián wǒ.  →  Correct: Gěi wǒ èrshí kuài qián.'
+      },
+      {
+        id: 'g-chang',
+        number: '06',
+        title: 'chángcháng with [zài + Place / gēn + Person]',
+        pinyinTag: 'chángcháng vs bù cháng',
+        formulaHtml: 'Subject + (Time) + <span class="text-amber-300">chángcháng</span> + <span class="text-sky-300">[zài + Place / gēn + Person]</span> + Verb + Object',
+        explanationHtml: 'The frequency adverb <span class="font-bold text-indigo-800">chángcháng</span> ("often") always goes BEFORE the verb, and BEFORE prepositional phrases such as <span class="font-bold text-sky-700">zài + Place</span> or <span class="font-bold text-emerald-700">gēn + Person</span>. To say "not often", use <span class="font-bold text-rose-700">bù cháng</span>.',
+        examples: [
+          {
+            pinyinHtml: 'Xīngqītiān wǒ <span class="text-indigo-700 font-black">chángcháng</span> <span class="text-emerald-700 font-black">gēn Lín Nà</span> qù xiǎo shāngchǎng.',
+            en: 'On Sundays I often go to the small shopping mall with Lin Na.'
+          },
+          {
+            pinyinHtml: 'Wǒ <span class="text-indigo-700 font-black">chángcháng</span> <span class="text-sky-700 font-black">zài zhèr</span> mǎi shuǐguǒ.',
+            en: 'I often buy fruit here.'
+          },
+          {
+            pinyinHtml: 'Nǐ <span class="text-indigo-700 font-black">chángcháng</span> lái zhèr ma? Wǒ <span class="text-rose-700 font-black">bù cháng</span> lái zhèr.',
+            en: 'Do you often come here? I do not come here often.'
+          }
+        ],
+        mistake: 'Incorrect: Wǒ gēn Lín Nà chángcháng qù shāngchǎng.  →  Correct: Wǒ chángcháng gēn Lín Nà qù shāngchǎng.'
+      },
+      {
+        id: 'g-mw',
+        number: '07',
+        title: 'Number / zhè / nà / nǎ + Measure Word + Noun',
+        pinyinTag: 'ge, píng, zhāng, fèn, běn, jīn',
+        formulaHtml: '<span class="text-rose-400 font-black">Number / zhè / nà / nǎ</span> &nbsp;+&nbsp; <span class="text-sky-400 font-black">Measure Word</span> &nbsp;+&nbsp; <span class="text-emerald-400 font-black">Noun</span>',
+        explanationHtml: 'In Mandarin, a <span class="font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">Measure Word</span> is required between a <span class="font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">Number / zhè / nà / nǎ</span> and a <span class="font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Noun</span>. Use <span class="font-bold text-rose-700">liǎng</span> instead of èr before a measure word.',
+        examples: [
+          {
+            pinyinHtml: '<span class="text-rose-600 font-black">yí</span> <span class="text-blue-600 font-black">ge</span> <span class="text-emerald-700 font-black">dà dàngāo</span> &nbsp;/&nbsp; <span class="text-rose-600 font-black">zhè</span> <span class="text-blue-600 font-black">ge</span> <span class="text-emerald-700 font-black">shāngchǎng</span>',
+            en: 'one big cake / this shopping mall'
+          },
+          {
+            pinyinHtml: '<span class="text-rose-600 font-black">liǎng</span> <span class="text-blue-600 font-black">píng</span> <span class="text-emerald-700 font-black">hóng pútaojiǔ</span> &nbsp;/&nbsp; <span class="text-rose-600 font-black">liǎng</span> <span class="text-blue-600 font-black">zhāng</span> <span class="text-emerald-700 font-black">guāngpán</span>',
+            en: 'two bottles of red wine / two CDs'
+          },
+          {
+            pinyinHtml: '<span class="text-rose-600 font-black">yí</span> <span class="text-blue-600 font-black">fèn</span> <span class="text-emerald-700 font-black">bàozhǐ</span> &nbsp;/&nbsp; <span class="text-rose-600 font-black">yì</span> <span class="text-blue-600 font-black">běn</span> <span class="text-emerald-700 font-black">shū</span>',
+            en: 'one newspaper / one book'
+          },
+          {
+            pinyinHtml: '<span class="text-rose-600 font-black">sān</span> <span class="text-blue-600 font-black">jīn</span> <span class="text-emerald-700 font-black">xiāngjiāo</span> &nbsp;/&nbsp; <span class="text-rose-600 font-black">nǎ</span> <span class="text-blue-600 font-black">běn</span> <span class="text-emerald-700 font-black">shū</span>?',
+            en: 'three jin of bananas / which book?'
+          }
+        ],
+        mistake: 'Incorrect: èr jīn píngguǒ / yì běn běnzi  →  Correct: liǎng jīn píngguǒ / yí ge běnzi'
+      },
+      {
+        id: 'g-shugou',
+        number: '08',
+        title: 'Chinese Zodiac: shǔ + Zodiac Animal',
+        pinyinTag: 'shǔ gǒu / shǔ shénme',
+        formulaHtml: 'Subject  +  <span class="text-rose-400 font-black">shǔ</span>  +  [Zodiac Animal]',
+        explanationHtml: 'To state someone’s Chinese zodiac birth year, use the verb <span class="font-black text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">shǔ</span> directly followed by the animal. Never put "shì" before <span class="font-black text-rose-700">shǔ</span>.',
+        examples: [
+          {
+            pinyinHtml: 'Sòng Huá yī jiǔ bā èr nián shíyuè èrshíqī rì chūshēng, <span class="text-rose-600 font-black">shǔ</span> gǒu.',
+            en: 'Song Hua was born on 27th October 1982; he is a Dog.'
+          },
+          {
+            pinyinHtml: 'Nǐ <span class="text-rose-600 font-black">shǔ</span> shénme? Wǒ <span class="text-rose-600 font-black">shǔ</span> mǎ.',
+            en: 'What is your zodiac sign? I am a Horse.'
+          }
+        ],
+        mistake: 'Incorrect: Tā shì shǔ gǒu.  →  Correct: Tā shǔ gǒu.'
+      },
+      {
+        id: 'g-adj',
+        number: '09',
+        title: 'Adjectives & hěn + Adjective',
+        pinyinTag: 'hěn hǎochī, hěn yǒuyìsi, hěn máng, hěn dà, hěn piàoliang, zhēn guì, hěn róngyì',
+        formulaHtml: 'Subject  +  <span class="text-indigo-300 font-black">hěn / zhēn / bù</span>  +  <span class="text-emerald-300 font-black">Adjective</span>',
+        explanationHtml: 'Never use "shì" to link a noun and an adjective! In positive statements, <span class="font-bold text-indigo-800">hěn</span> acts as a neutral grammatical linker before adjectives such as <span class="font-bold text-emerald-700">hǎochī</span> (delicious), <span class="font-bold text-emerald-700">yǒuyìsi</span> (interesting), <span class="font-bold text-emerald-700">máng</span> (busy), <span class="font-bold text-emerald-700">dà</span> (big), <span class="font-bold text-emerald-700">piàoliang</span> (pretty), and <span class="font-bold text-emerald-700">róngyì</span> (easy), while <span class="font-bold text-indigo-800">zhēn</span> means "really/truly".',
+        examples: [
+          {
+            pinyinHtml: 'Běijīng kǎoyā <span class="text-indigo-700 font-black">hěn</span> <span class="text-emerald-700 font-black">hǎochī</span>. / Chī shòumiàn <span class="text-indigo-700 font-black">zhēn</span> <span class="text-emerald-700 font-black">yǒuyìsi</span> (<span class="text-indigo-700 font-black">hěn</span> <span class="text-emerald-700 font-black">yǒuyìsi</span>).',
+            en: 'Beijing roast duck is very delicious. / Eating longevity noodles is really (very) interesting.'
+          },
+          {
+            pinyinHtml: 'Dàngāo <span class="text-indigo-700 font-black">zhēn</span> <span class="text-emerald-700 font-black">piàoliang</span>. / Zhège shāngchǎng <span class="text-indigo-700 font-black">hěn</span> <span class="text-emerald-700 font-black">dà</span>.',
+            en: 'The cake is really pretty. / This shopping mall is very big.'
+          },
+          {
+            pinyinHtml: 'Nín de píngguǒ <span class="text-indigo-700 font-black">zhēn</span> <span class="text-emerald-700 font-black">guì</span>. / Nín gēn wǒ xué, <span class="text-indigo-700 font-black">hěn</span> <span class="text-emerald-700 font-black">róngyì</span>.',
+            en: 'Your apples are really expensive. / If you learn with me, it is very easy.'
+          },
+          {
+            pinyinHtml: 'Wǒ jīntiān <span class="text-indigo-700 font-black">hěn</span> <span class="text-emerald-700 font-black">máng</span>.',
+            en: 'I am very busy today.'
+          }
+        ],
+        mistake: 'Incorrect: Kǎoyā shì hǎochī.  →  Correct: Kǎoyā hěn hǎochī.'
+      },
+      {
+        id: 'g-money',
+        number: '10',
+        title: 'Currency & Price Units (kuài / máo / fēn)',
+        pinyinTag: '1 kuài = 10 máo = 100 fēn',
+        formulaHtml: '[X] <span class="text-emerald-400 font-black">kuài</span> &nbsp;+&nbsp; [Y] <span class="text-sky-400 font-black">máo</span> &nbsp;+&nbsp; [Z] <span class="text-purple-300 font-black">fēn</span> (qián)',
+        explanationHtml: 'Spoken Mandarin uses <span class="font-black text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">kuài</span>, <span class="font-black text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">máo</span>, and <span class="font-black text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded">fēn</span> (written: yuán, jiǎo, fēn). When a price has two or more units, the final unit word is often omitted in casual speech. Use "liǎng" before <span class="font-bold text-emerald-700">kuài</span> and before <span class="font-bold text-blue-700">máo</span> when two units are stated.',
+        examples: [
+          {
+            pinyinHtml: 'Yì jīn sān <span class="text-emerald-600 font-black">kuài</span> liǎng <span class="text-blue-600 font-black">máo</span> qián. (Yì jīn sān <span class="text-emerald-600 font-black">kuài</span> èr bú guì.)',
+            en: 'One jin is ¥3.20. (¥3.20 per jin is not expensive.)'
+          },
+          {
+            pinyinHtml: 'Liǎng <span class="text-emerald-600 font-black">kuài</span> qī <span class="text-blue-600 font-black">máo</span> wǔ <span class="text-purple-700 font-black">fēn</span> yì jīn, wǔ <span class="text-emerald-600 font-black">kuài</span> qián liǎng jīn.',
+            en: '¥2.75 per jin, or ¥5.00 for two jin.'
+          },
+          {
+            pinyinHtml: 'Yígòng shísì <span class="text-emerald-600 font-black">kuài</span> qián.',
+            en: 'Altogether it is ¥14.00.'
+          }
+        ],
+        mistake: 'Incorrect: èr kuài qián  →  Correct: liǎng kuài qián'
+      }
+    ];
+
+    // =========================================================================
+    // 4. QUESTION WORDS DATA (All 10 Question Patterns with Distinct Colours)
+    // =========================================================================
+    const questionWordsData = [
+      {
+        qWordHtml: '<span class="text-rose-600">jǐ yuè jǐ hào</span>',
+        qWordPlain: 'jǐ yuè jǐ hào',
+        badgeClass: 'bg-rose-100 text-rose-900',
+        meaning: 'What month and what date?',
+        usage: 'Ask for the calendar date. Replace jǐ with the numbers.',
+        qaPairs: [
+          {
+            qPinyinHtml: 'Xīngqīrì shì <span class="text-rose-600 font-black">jǐ hào</span>? / Jīntiān <span class="text-rose-600 font-black">jǐ yuè jǐ hào</span>?',
+            qEn: 'What date is Sunday? / What is today’s date?',
+            aPinyin: 'Xīngqīrì shì shíyuè èrshíqī hào.',
+            aEn: 'Sunday is 27th October.'
+          }
+        ]
+      },
+      {
+        qWordHtml: '<span class="text-blue-600">nǎ nián</span>',
+        qWordPlain: 'nǎ nián',
+        badgeClass: 'bg-blue-100 text-blue-900',
+        meaning: 'Which year?',
+        usage: 'Ask which year an event occurred (such as birth year).',
+        qaPairs: [
+          {
+            qPinyinHtml: 'Sòng Huá <span class="text-blue-600 font-black">nǎ nián</span> chūshēng?',
+            qEn: 'Which year was Song Hua born?',
+            aPinyin: 'Tā yī jiǔ bā èr nián chūshēng.',
+            aEn: 'He was born in 1982.'
+          }
+        ]
+      },
+      {
+        qWordHtml: '<span class="text-emerald-600">nǎ tiān</span>',
+        qWordPlain: 'nǎ tiān',
+        badgeClass: 'bg-emerald-100 text-emerald-900',
+        meaning: 'Which day?',
+        usage: 'Ask which specific day or date something takes place.',
+        qaPairs: [
+          {
+            qPinyinHtml: 'Lín Nà, nǐ de shēngri shì <span class="text-emerald-600 font-black">nǎ tiān</span>?',
+            qEn: 'Lin Na, which day is your birthday?',
+            aPinyin: 'Shíyīyuè shí’èr hào.',
+            aEn: '12th November.'
+          }
+        ]
+      },
+      {
+        qWordHtml: '<span class="text-amber-700">shénme shíhou</span>',
+        qWordPlain: 'shénme shíhou',
+        badgeClass: 'bg-amber-100 text-amber-900',
+        meaning: 'When?',
+        usage: 'General question for “when”. Placed in the Time Word slot (before or after the subject).',
+        qaPairs: [
+          {
+            qPinyinHtml: 'Nǐ <span class="text-amber-700 font-black">shénme shíhou</span> qù Zhōngguó?',
+            qEn: 'When are you going to China?',
+            aPinyin: 'Wǒ xià ge yuè qù Zhōngguó.',
+            aEn: 'I am going to China next month.'
+          }
+        ]
+      },
+      {
+        qWordHtml: '<span class="text-slate-700">nà</span> / <span class="text-teal-700">nàr</span> / <span class="text-cyan-700">nǎ</span> / <span class="text-fuchsia-700">nǎr</span>',
+        qWordPlain: 'nà / nàr / nǎ / nǎr',
+        badgeClass: 'bg-fuchsia-100 text-fuchsia-900',
+        fullWidth: true,
+        meaning: 'that / there / which / where',
+        usage: '4th tone (nà / nàr) = that / there (statement). 3rd tone (nǎ / nǎr) = which / where (question). Compare each one below:',
+        qaPairs: [
+          {
+            tag: '1. nà (that — 4th tone)',
+            qPinyinHtml: '<span class="text-slate-800 font-black">Nà</span> shì shénme?',
+            qEn: 'What is that?',
+            aPinyin: 'Nà shì pútao.',
+            aEn: 'Those are grapes.'
+          },
+          {
+            tag: '2. nàr (there — 4th tone)',
+            qPinyinHtml: 'Běnzi ne? Zài <span class="text-teal-700 font-black">nàr</span> mǎi ma?',
+            qEn: 'What about exercise books? Are they bought over there?',
+            aPinyin: 'Yǒu, zài nàr mǎi.',
+            aEn: 'Yes, they are bought over there.'
+          },
+          {
+            tag: '3. nǎ (which — 3rd tone)',
+            qPinyinHtml: 'Nǐ mǎi <span class="text-cyan-700 font-black">nǎ</span> zhāng guāngpán?',
+            qEn: 'Which CD are you buying?',
+            aPinyin: 'Wǒ mǎi zhè zhāng “Liáng Zhù”.',
+            aEn: 'I am buying this “Liang Zhu” CD.'
+          },
+          {
+            tag: '4. nǎr (where — 3rd tone)',
+            qPinyinHtml: 'Nín zài <span class="text-fuchsia-700 font-black">nǎr</span> gōngzuò?',
+            qEn: 'Where do you work?',
+            aPinyin: 'Wǒ zài Yǔyán Xuéyuàn xuéxí.',
+            aEn: 'I study at the Language Institute.'
+          }
+        ]
+      },
+      {
+        qWordHtml: '<span class="text-teal-700">duōshao qián</span>',
+        qWordPlain: 'duōshao qián',
+        badgeClass: 'bg-teal-100 text-teal-900',
+        meaning: 'How much money?',
+        usage: 'Ask the unit price or total cost of items.',
+        qaPairs: [
+          {
+            qPinyinHtml: 'Yì jīn píngguǒ <span class="text-teal-700 font-black">duōshao qián</span>? / Yì jīn xiāngjiāo <span class="text-teal-700 font-black">duōshao qián</span>?',
+            qEn: 'How much is one jin of apples? / How much is one jin of bananas?',
+            aPinyin: 'Yì jīn sān kuài liǎng máo qián. / Liǎng kuài qī máo wǔ fēn yì jīn.',
+            aEn: 'One jin is ¥3.20. / ¥2.75 per jin.'
+          }
+        ]
+      },
+      {
+        qWordHtml: '<span class="text-orange-600">jǐ</span>',
+        qWordPlain: 'jǐ',
+        badgeClass: 'bg-orange-100 text-orange-900',
+        meaning: 'How many? (for small numbers under 10)',
+        usage: 'Used for small numbers under 10 (e.g., jǐ suì, xīngqī jǐ, jǐ běn shū). Requires a measure word except before suì, tiān, nián.',
+        qaPairs: [
+          {
+            qPinyinHtml: 'Míngtiān shì xīngqī <span class="text-orange-600 font-black">jǐ</span>? / Nǐ mǎi <span class="text-orange-600 font-black">jǐ</span> běn shū?',
+            qEn: 'What day of the week is tomorrow? / How many books are you buying?',
+            aPinyin: 'Míngtiān shì xīngqīsì. / Wǒ mǎi liǎng běn shū.',
+            aEn: 'Tomorrow is Thursday. / I am buying two books.'
+          }
+        ]
+      },
+      {
+        qWordHtml: '<span class="text-indigo-700">duōshao</span>',
+        qWordPlain: 'duōshao',
+        badgeClass: 'bg-indigo-100 text-indigo-900',
+        meaning: 'How many / how much? (for larger or unrestricted quantities)',
+        usage: 'Used for larger or unrestricted quantities (10+). Measure word is optional.',
+        qaPairs: [
+          {
+            qPinyinHtml: 'Nǐmen xuéyuàn yǒu <span class="text-indigo-700 font-black">duōshao</span> xuésheng?',
+            qEn: 'How many students are in your institute?',
+            aPinyin: 'Wǒmen xuéyuàn yǒu wǔbǎi ge xuésheng.',
+            aEn: 'Our institute has five hundred students.'
+          }
+        ]
+      },
+      {
+        qWordHtml: '<span class="text-pink-700">duō dà</span>',
+        qWordPlain: 'duō dà',
+        badgeClass: 'bg-pink-100 text-pink-900',
+        meaning: 'How old?',
+        usage: 'Standard way to ask age for teenagers and adults.',
+        qaPairs: [
+          {
+            qPinyinHtml: 'Tā jīnnián <span class="text-pink-700 font-black">duō dà</span>?',
+            qEn: 'How old is he this year?',
+            aPinyin: 'Tā jīnnián èrshí suì.',
+            aEn: 'He is twenty years old this year.'
+          }
+        ]
+      },
+      {
+        qWordHtml: '<span class="text-purple-700">zěnme</span> + Verb',
+        qWordPlain: 'zěnme + Verb',
+        badgeClass: 'bg-purple-100 text-purple-900',
+        meaning: 'How to (do something)?',
+        usage: 'Placed directly BEFORE a verb (e.g., zěnme shuō, zěnme mài, zěnme zuò).',
+        qaPairs: [
+          {
+            qPinyinHtml: 'Wǒ shì wèn: Zhège Hànyǔ <span class="text-purple-700 font-black">zěnme</span> shuō?',
+            qEn: 'I meant to ask: how do you say this in Chinese?',
+            aPinyin: 'Zhè jiào xiāngjiāo píngguǒ.',
+            aEn: 'This is called a banana-flavoured apple.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. PRACTICE DRILLS: CHANGE DECLARATIVE SENTENCES INTO INTERROGATIVE
+    // =========================================================================
+    const practiceDrills = [
+      {
+        num: 1,
+        statement: 'Lín Nà jīnnián shíjiǔ suì.',
+        en: 'Lin Na is nineteen years old this year.',
+        targetWord: 'duō dà',
+        questionHtml: 'Lín Nà jīnnián <span class="text-pink-700 font-black">duō dà</span>?'
+      },
+      {
+        num: 2,
+        statement: 'Liǎng jīn xiāngjiāo wǔ kuài qián.',
+        en: 'Two jin of bananas are ¥5.00.',
+        targetWord: 'duōshao qián',
+        questionHtml: 'Liǎng jīn xiāngjiāo <span class="text-teal-700 font-black">duōshao qián</span>?'
+      },
+      {
+        num: 3,
+        statement: 'Wǒ zài Yǔyán Xuéyuàn xuéxí.',
+        en: 'I study at the Language Institute.',
+        targetWord: 'nǎr',
+        questionHtml: 'Nǐ zài <span class="text-fuchsia-700 font-black">nǎr</span> xuéxí?'
+      },
+      {
+        num: 4,
+        statement: 'Jīntiān shì xīngqīsì.',
+        en: 'Today is Thursday.',
+        targetWord: 'xīngqī jǐ',
+        questionHtml: 'Jīntiān shì xīngqī <span class="text-orange-600 font-black">jǐ</span>?'
+      },
+      {
+        num: 5,
+        statement: 'Xīngqīrì shì shíyuè èrshíqī hào.',
+        en: 'Sunday is 27th October.',
+        targetWord: 'jǐ yuè jǐ hào',
+        questionHtml: 'Xīngqīrì shì <span class="text-rose-600 font-black">jǐ yuè jǐ hào</span>?'
+      },
+      {
+        num: 6,
+        statement: 'Wǒ mǎi liǎng píng hóng pútaojiǔ.',
+        en: 'I am buying two bottles of red wine.',
+        targetWord: 'jǐ',
+        questionHtml: 'Nǐ mǎi <span class="text-orange-600 font-black">jǐ</span> píng hóng pútaojiǔ?'
+      },
+      {
+        num: 7,
+        statement: 'Tāmen yǒu èrshí ge Zhōngguó péngyou.',
+        en: 'They have twenty Chinese friends.',
+        targetWord: 'duōshao',
+        questionHtml: 'Tāmen yǒu <span class="text-indigo-700 font-black">duōshao</span> ge Zhōngguó péngyou?'
+      },
+      {
+        num: 8,
+        statement: 'Tā shì Běijīng rén.',
+        en: 'He is from Beijing.',
+        targetWord: 'nǎr',
+        questionHtml: 'Tā shì <span class="text-fuchsia-700 font-black">nǎr</span> rén?'
+      },
+      {
+        num: 9,
+        statement: 'Wǒ mǎi zhè zhāng guāngpán.',
+        en: 'I am buying this CD.',
+        targetWord: 'nǎ',
+        questionHtml: 'Nǐ mǎi <span class="text-cyan-700 font-black">nǎ</span> zhāng guāngpán?'
+      },
+      {
+        num: 10,
+        statement: 'Sòng Huá yī jiǔ bā èr nián chūshēng.',
+        en: 'Song Hua was born in 1982.',
+        targetWord: 'nǎ nián',
+        questionHtml: 'Sòng Huá <span class="text-blue-600 font-black">nǎ nián</span> chūshēng?'
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let currentView = 'card'; // 'card' | 'list'
+    let filteredVocab = [...vocabList];
+    let currentCardIndex = 0;
+    let isFlipped = false;
+    let starredIds = new Set();
+    let masteredIds = new Set();
+    let allAnswersRevealed = false;
+    let allPracticeRevealed = false;
+    let revealedListIds = new Set();
+
+    function stripToneMarks(str) {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastText');
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // NAVIGATION TABS
+    // =========================================================================
+    function switchTab(tabName) {
+      const sections = ['flashcards', 'similar', 'grammar', 'questions'];
+      sections.forEach(sec => {
+        const el = document.getElementById('section-' + sec);
+        const btn = document.getElementById('tab-' + sec);
+        if (!el || !btn) return;
+        if (sec === tabName) {
+          el.classList.remove('hidden');
+          btn.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-amber-300 text-indigo-950 shadow-xs';
+        } else {
+          el.classList.add('hidden');
+          btn.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-white/10 text-white hover:bg-white/20';
+        }
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: FLASHCARDS & LIST VIEW RENDERING
+    // =========================================================================
+    function applyVocabFilters() {
+      filteredVocab = vocabList.filter(item => {
+        const matchesFilter =
+          currentFilter === 'all' ||
+          (currentFilter === 'L9' && item.lesson === 'L9') ||
+          (currentFilter === 'L10' && item.lesson === 'L10') ||
+          (currentFilter === 'starred' && starredIds.has(item.id));
+
+        const q = stripToneMarks(currentSearch.trim());
+        const matchesSearch =
+          !q ||
+          stripToneMarks(item.pinyin).includes(q) ||
+          item.english.toLowerCase().includes(q);
+
+        return matchesFilter && matchesSearch;
+      });
+
+      if (currentCardIndex >= filteredVocab.length) {
+        currentCardIndex = 0;
+      }
+      isFlipped = false;
+      updateFlashcardUI();
+      renderVocabList();
+      updateStatsUI();
+    }
+
+    function setVocabFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.vocab-filter-btn').forEach(btn => {
+        btn.className = 'vocab-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100/80 text-slate-800 hover:bg-indigo-100 transition cursor-pointer';
+      });
+      const activeBtn = document.getElementById('filter-' + filter);
+      if (activeBtn) {
+        activeBtn.className = 'vocab-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white transition cursor-pointer';
+      }
+      applyVocabFilters();
+    }
+
+    function handleVocabSearch(val) {
+      currentSearch = val;
+      applyVocabFilters();
+    }
+
+    function setVocabView(view) {
+      currentView = view;
+      const cardContainer = document.getElementById('flashcardModeContainer');
+      const listContainer = document.getElementById('listModeContainer');
+      const cardBtn = document.getElementById('view-card-btn');
+      const listBtn = document.getElementById('view-list-btn');
+
+      if (view === 'card') {
+        cardContainer.classList.remove('hidden');
+        listContainer.classList.add('hidden');
+        cardBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-950 shadow-2xs transition cursor-pointer';
+        listBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indigo-950 transition cursor-pointer';
+      } else {
+        cardContainer.classList.add('hidden');
+        listContainer.classList.remove('hidden');
+        listBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-950 shadow-2xs transition cursor-pointer';
+        cardBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-indigo-950 transition cursor-pointer';
+      }
+    }
+
+    function updateFlashcardUI() {
+      const inner = document.getElementById('flashcardInner');
+      inner.classList.toggle('rotate-y-180', isFlipped);
+
+      if (filteredVocab.length === 0) {
+        document.getElementById('frontEnglish').textContent = 'No matching words';
+        document.getElementById('cardCounter').textContent = 'Card 0 of 0';
+        document.getElementById('cardProgressBar').style.width = '0%';
+        return;
+      }
+
+      const word = filteredVocab[currentCardIndex];
+      document.getElementById('cardCounter').textContent = `Card ${currentCardIndex + 1} of ${filteredVocab.length}`;
+      const pct = ((currentCardIndex + 1) / filteredVocab.length) * 100;
+      document.getElementById('cardProgressBar').style.width = pct + '%';
+
+      const lessonLabel = word.lesson === 'L9' ? 'Lesson 9' : 'Lesson 10';
+      document.getElementById('cardLessonTag').textContent = lessonLabel;
+      document.getElementById('frontBadge').textContent = lessonLabel;
+      document.getElementById('backLessonBadge').textContent = lessonLabel;
+
+      document.getElementById('frontEnglish').textContent = word.english;
+      document.getElementById('backEnglishReminder').textContent = word.english;
+      document.getElementById('backPinyin').textContent = word.pinyin;
+      document.getElementById('backNote').textContent = word.note || '';
+      document.getElementById('backExPinyin').textContent = word.exPinyin;
+      document.getElementById('backExEnglish').textContent = word.exEnglish;
+
+      const starBtn = document.getElementById('cardStarBtn');
+      starBtn.textContent = starredIds.has(word.id) ? '\u2B50 Starred' : '\u2606 Star';
+
+      const mBtn = document.getElementById('masteredBtn');
+      if (masteredIds.has(word.id)) {
+        mBtn.className = 'py-3 px-4 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-2xs transition cursor-pointer';
+        mBtn.textContent = 'Mastered!';
+      } else {
+        mBtn.className = 'py-3 px-4 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-sm border border-emerald-300 transition cursor-pointer';
+        mBtn.textContent = 'Mark Mastered';
+      }
+    }
+
+    function flipCard() {
+      if (filteredVocab.length === 0) return;
+      isFlipped = !isFlipped;
+      document.getElementById('flashcardInner').classList.toggle('rotate-y-180', isFlipped);
+    }
+
+    function nextCard() {
+      if (filteredVocab.length === 0) return;
+      currentCardIndex = (currentCardIndex + 1) % filteredVocab.length;
+      isFlipped = false;
+      updateFlashcardUI();
+    }
+
+    function prevCard() {
+      if (filteredVocab.length === 0) return;
+      currentCardIndex = (currentCardIndex - 1 + filteredVocab.length) % filteredVocab.length;
+      isFlipped = false;
+      updateFlashcardUI();
+    }
+
+    function shuffleCards() {
+      for (let i = filteredVocab.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredVocab[i], filteredVocab[j]] = [filteredVocab[j], filteredVocab[i]];
+      }
+      currentCardIndex = 0;
+      isFlipped = false;
+      updateFlashcardUI();
+      showToast('Flashcards shuffled!');
+    }
+
+    function toggleStarCurrent() {
+      if (filteredVocab.length === 0) return;
+      const id = filteredVocab[currentCardIndex].id;
+      if (starredIds.has(id)) starredIds.delete(id);
+      else starredIds.add(id);
+      updateStatsUI();
+      updateFlashcardUI();
+      renderVocabList();
+    }
+
+    function toggleStarById(id) {
+      if (starredIds.has(id)) starredIds.delete(id);
+      else starredIds.add(id);
+      updateStatsUI();
+      updateFlashcardUI();
+      renderVocabList();
+    }
+
+    function toggleListReveal(id) {
+      if (revealedListIds.has(id)) revealedListIds.delete(id);
+      else revealedListIds.add(id);
+      renderVocabList();
+    }
+
+    function toggleMasteredCurrent() {
+      if (filteredVocab.length === 0) return;
+      const id = filteredVocab[currentCardIndex].id;
+      if (masteredIds.has(id)) masteredIds.delete(id);
+      else masteredIds.add(id);
+      updateStatsUI();
+      updateFlashcardUI();
+      renderVocabList();
+    }
+
+    function resetProgress() {
+      masteredIds.clear();
+      starredIds.clear();
+      revealedListIds.clear();
+      updateStatsUI();
+      updateFlashcardUI();
+      renderVocabList();
+      showToast('Progress reset.');
+    }
+
+    function updateStatsUI() {
+      document.getElementById('vocabCountBadge').textContent = vocabList.length;
+      document.getElementById('starredCount').textContent = starredIds.size;
+      document.getElementById('masteredText').textContent = `${masteredIds.size} / ${vocabList.length}`;
+    }
+
+    function renderVocabList() {
+      const grid = document.getElementById('vocabGrid');
+      if (filteredVocab.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 font-semibold">No vocabulary words match your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filteredVocab.map(w => {
+        const isStar = starredIds.has(w.id);
+        const isMaster = masteredIds.has(w.id);
+        const isRevealed = revealedListIds.has(w.id);
+        return `
+          <div onclick="toggleListReveal(${w.id})" class="bg-[#fffdf8] rounded-2xl p-4 border ${isMaster ? 'border-emerald-300 bg-emerald-50/40' : 'border-amber-200'} shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3 cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${w.lesson === 'L9' ? 'bg-indigo-100 text-indigo-900' : 'bg-sky-100 text-sky-900'}">${w.lesson === 'L9' ? 'Lesson 9' : 'Lesson 10'}</span>
+                <div onclick="event.stopPropagation()">
+                  <button onclick="toggleStarById(${w.id})" class="px-2 py-1 rounded-lg hover:bg-amber-100 text-xs font-bold text-amber-900 cursor-pointer" title="Star word">${isStar ? '\u2B50' : '\u2606'}</button>
+                </div>
+              </div>
+
+              <div class="mt-2.5 text-base sm:text-lg font-extrabold text-slate-900">
+                ${w.english}
+              </div>
+
+              ${isRevealed ? `
+                <div class="mt-2.5 pt-2.5 border-t border-amber-200/70">
+                  <div class="pinyin-display text-xl sm:text-2xl font-black text-indigo-800">${w.pinyin}</div>
+                  ${w.note ? `<div class="text-xs text-slate-500 mt-1">${w.note}</div>` : ''}
+                </div>
+              ` : `
+                <div class="mt-2 text-xs font-semibold text-indigo-700">
+                  Click card to reveal Pinyin &amp; example &rarr;
+                </div>
+              `}
+            </div>
+
+            ${isRevealed ? `
+              <div class="bg-amber-50 rounded-xl p-2.5 border border-amber-200">
+                <div class="pinyin-display text-xs font-bold text-slate-900">${w.exPinyin}</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">${w.exEnglish}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 2: SIMILAR WORDS RENDERING
+    // =========================================================================
+    function renderSimilarWords(filterText = '') {
+      const grid = document.getElementById('similarWordsGrid');
+      const q = stripToneMarks(filterText.trim());
+
+      const filtered = similarWordsList.filter(group => {
+        if (!q) return true;
+        const inItems = group.items.some(i =>
+          stripToneMarks(i.pinyin).includes(q) ||
+          i.meaning.toLowerCase().includes(q)
+        );
+        return inItems || group.tip.toLowerCase().includes(q) || group.category.toLowerCase().includes(q);
+      });
+
+      document.getElementById('similarCountBadge').textContent = similarWordsList.length;
+
+      grid.innerHTML = filtered.map((group, idx) => `
+        <div class="${group.fullWidth ? 'md:col-span-2' : ''} bg-[#fffdf8] rounded-2xl p-5 border border-amber-200/90 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-900">
+                #${idx + 1} &bull; ${group.category}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 ${group.items.length > 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : (group.items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2')} gap-2.5">
+              ${group.items.map(item => `
+                <div class="p-3 rounded-xl bg-white border border-amber-200/80">
+                  <div class="pinyin-display text-lg font-black text-slate-900">${item.pinyin}</div>
+                  <div class="text-xs font-semibold text-indigo-800 mt-1">${item.meaning}</div>
+                  <div class="mt-2 pt-2 border-t border-slate-100 text-[11px] text-slate-700">
+                    <span class="pinyin-display font-bold">${item.ex}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-amber-50 rounded-xl p-3 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+            <strong class="text-amber-900">Key Distinction:</strong> ${group.tip}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterSimilarWords(val) {
+      renderSimilarWords(val);
+    }
+
+    // =========================================================================
+    // TAB 3: GRAMMAR RENDERING (RULES 1 TO 10 ONLY)
+    // =========================================================================
+    function renderGrammar() {
+      const pillsContainer = document.getElementById('grammarJumpPills');
+      const cardsContainer = document.getElementById('grammarCardsContainer');
+
+      pillsContainer.innerHTML = grammarPoints.map(g => `
+        <a href="#${g.id}" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 hover:bg-indigo-900 text-amber-950 hover:text-white border border-amber-200 transition">
+          ${g.number}. ${g.title.split('(')[0].split(':')[0].trim()}
+        </a>
+      `).join('');
+
+      cardsContainer.innerHTML = grammarPoints.map(g => {
+        const tablesHtml = (g.tables || []).map(tbl => `
+          <div class="space-y-1.5">
+            ${tbl.caption ? `<div class="text-xs font-bold text-indigo-900">${tbl.caption}</div>` : ''}
+            <div class="overflow-x-auto rounded-xl border border-indigo-200">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-indigo-950 text-white">
+                    ${tbl.headers.map(h => `<th class="py-2.5 px-3.5 font-bold">${h}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  ${tbl.rows.map(row => `
+                    <tr class="hover:bg-indigo-50/50">
+                      ${row.map(cell => `<td class="py-2.5 px-3.5 font-bold text-slate-900 pinyin-display">${cell}</td>`).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `).join('');
+
+        const examplesHtml = (g.examples && g.examples.length > 0) ? `
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Examples</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${g.examples.map(ex => `
+                <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200">
+                  <div class="pinyin-display text-sm sm:text-base font-bold text-slate-900">
+                    ${ex.pinyinHtml ? ex.pinyinHtml : ex.pinyin}
+                  </div>
+                  <div class="text-xs text-slate-600 mt-1">${ex.en}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <article id="${g.id}" class="scroll-mt-36 bg-[#fffdf8] rounded-2xl p-5 sm:p-6 border border-amber-200/90 shadow-2xs space-y-4">
+            <div class="border-b border-amber-200/60 pb-3">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900">Rule ${g.number}</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+                ${g.title} <span class="text-indigo-800 text-sm sm:text-base font-bold ml-1">[${g.pinyinTag}]</span>
+              </h3>
+            </div>
+
+            <!-- Formula Box -->
+            <div class="bg-slate-900 text-amber-300 rounded-xl p-3.5 sm:p-4 font-mono text-xs sm:text-sm font-bold overflow-x-auto">
+              Structure: <span class="text-white">${g.formulaHtml ? g.formulaHtml : g.formula}</span>
+            </div>
+
+            <p class="text-sm text-slate-700 leading-relaxed">
+              ${g.explanationHtml ? g.explanationHtml : g.explanation}
+            </p>
+
+            ${tablesHtml}
+
+            ${examplesHtml}
+
+            <!-- Common Mistake Alert -->
+            <div class="bg-rose-50 rounded-xl p-3 border border-rose-200 text-xs font-semibold text-rose-900">
+              Watch Out: ${g.mistake}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 4: QUESTION WORDS & PRACTICE DRILLS RENDERING
+    // =========================================================================
+    function renderQuestionWords() {
+      const grid = document.getElementById('questionWordsGrid');
+
+      grid.innerHTML = questionWordsData.map((item, idx) => `
+        <div class="${item.fullWidth ? 'md:col-span-2' : ''} bg-[#fffdf8] rounded-2xl p-5 border border-amber-200/90 shadow-2xs flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="pinyin-display text-xl sm:text-2xl font-black">${item.qWordHtml}</div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${item.badgeClass}">Pattern ${idx + 1}</span>
+            </div>
+            <div class="text-sm font-extrabold text-slate-900 mt-1">${item.meaning}</div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.usage}</p>
+
+            <!-- Question Box(es) -->
+            <div class="mt-4 grid grid-cols-1 ${item.qaPairs.length > 1 ? 'sm:grid-cols-2' : ''} gap-3">
+              ${item.qaPairs.map((pair, pIdx) => `
+                <div class="p-3.5 rounded-xl bg-sky-50/90 border border-sky-200 flex flex-col justify-between gap-2.5">
+                  <div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-900">
+                      ${pair.tag ? pair.tag : 'Question'}
+                    </div>
+                    <div class="pinyin-display text-sm sm:text-base font-bold text-slate-900 mt-1">${pair.qPinyinHtml}</div>
+                    <div class="text-xs text-slate-600 mt-0.5">${pair.qEn}</div>
+                  </div>
+
+                  <div class="answer-box hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">Sample Answer</div>
+                    <div class="pinyin-display text-xs sm:text-sm font-bold text-slate-900 mt-0.5">${pair.aPinyin}</div>
+                    <div class="text-[11px] text-slate-600 mt-0.5">${pair.aEn}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Sample Answer Toggle Button -->
+          <div>
+            <button
+              onclick="toggleCardAnswers(${idx})"
+              id="ans-btn-${idx}"
+              class="w-full py-2.5 px-3.5 rounded-xl bg-amber-100/80 hover:bg-emerald-100 text-slate-800 hover:text-emerald-950 text-xs font-bold transition cursor-pointer text-left flex items-center justify-between"
+            >
+              <span>Show Answer${item.qaPairs.length > 1 ? 's' : ''}</span>
+              <span>&#9660;</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCardAnswers(idx) {
+      const card = document.getElementById('questionWordsGrid').children[idx];
+      if (!card) return;
+      card.querySelectorAll('.answer-box').forEach(box => {
+        box.classList.toggle('hidden');
+      });
+    }
+
+    function toggleAllAnswers() {
+      allAnswersRevealed = !allAnswersRevealed;
+      document.querySelectorAll('.answer-box').forEach(box => {
+        box.classList.toggle('hidden', !allAnswersRevealed);
+      });
+      document.getElementById('revealAllBtn').textContent = allAnswersRevealed
+        ? 'Hide All Answers'
+        : 'Show All Answers';
+    }
+
+    function renderPracticeDrills() {
+      const container = document.getElementById('practiceDrillsContainer');
+      container.innerHTML = practiceDrills.map((drill, idx) => `
+        <div class="p-4 rounded-xl bg-white border border-amber-200/90 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="pinyin-display text-sm sm:text-base font-extrabold text-slate-900">
+                ${drill.num}. ${drill.statement}
+              </div>
+              <div class="text-xs text-slate-500 mt-0.5">${drill.en}</div>
+            </div>
+            <span class="self-start sm:self-center text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
+              Use: ${drill.targetWord}
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="text"
+              placeholder="Write your Pinyin question here..."
+              class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-slate-50/50"
+            />
+            <button
+              onclick="toggleSinglePractice(${idx})"
+              class="px-4 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-bold transition cursor-pointer whitespace-nowrap"
+            >
+              Show Answer
+            </button>
+          </div>
+
+          <div id="practice-ans-${idx}" class="practice-ans-box hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-900">Correct Question</div>
+            <div class="pinyin-display text-sm sm:text-base font-bold text-slate-900 mt-0.5">${drill.questionHtml}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSinglePractice(idx) {
+      const box = document.getElementById('practice-ans-' + idx);
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function toggleAllPracticeAnswers() {
+      allPracticeRevealed = !allPracticeRevealed;
+      document.querySelectorAll('.practice-ans-box').forEach(box => {
+        box.classList.toggle('hidden', !allPracticeRevealed);
+      });
+      document.getElementById('revealAllPracticeBtn').textContent = allPracticeRevealed
+        ? 'Hide All Practice Answers'
+        : 'Show All Practice Answers';
+    }
+
+    // =========================================================================
+    // KEYBOARD NAVIGATION FOR FLASHCARDS
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      const flashcardsVisible = !document.getElementById('section-flashcards').classList.contains('hidden');
+      if (!flashcardsVisible || currentView !== 'card') return;
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+
+      if (e.code === 'ArrowRight') nextCard();
+      else if (e.code === 'ArrowLeft') prevCard();
+      else if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    // =========================================================================
+    // INITIALIZE APP ON LOAD
+    // =========================================================================
+    function initRevisionHub() {
+      applyVocabFilters();
+      renderSimilarWords();
+      renderGrammar();
+      renderQuestionWords();
+      renderPracticeDrills();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initRevisionHub);
+    } else {
+      initRevisionHub();
+    }
+  </script>
+</body>
+</html>
